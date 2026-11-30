@@ -1,0 +1,1763 @@
+<title>WalkThroughStudios · Fly-through videos for holiday homes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Smooth fly-through videos of your holiday home, made from the listing photos you already have. For Airbnb, Stayz and Booking.com hosts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap">
+<style>
+/* walkthrough.studio v13: plain, photographic, one typeface */
+:root{
+  --bg:#ffffff;--alt:#f5f5f3;--ink:#141414;--muted:#5c5f62;--line:#e7e7e4;--line2:#d4d4d0;
+  --acc:#141414;--acc-ink:#ffffff;--good:#1d6b45;--chip:#f0f0ee;--shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -18px rgba(0,0,0,.18);
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r:12px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111213;--alt:#18191b;--ink:#f1f1ef;--muted:#a3a6a9;--line:#2a2c2f;--line2:#3b3e41;
+  --acc:#f1f1ef;--acc-ink:#111213;--good:#74d19c;--chip:#222427;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -18px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111213;--alt:#18191b;--ink:#f1f1ef;--muted:#a3a6a9;--line:#2a2c2f;--line2:#3b3e41;
+  --acc:#f1f1ef;--acc-ink:#111213;--good:#74d19c;--chip:#222427;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -18px rgba(0,0,0,.7);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:#000}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-weight:650;margin:0;letter-spacing:-.025em;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(36px,5vw,60px)}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
+h4{font:600 16px/1.35 var(--sans);margin:0}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.in{width:100%;max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 13px/1.2 var(--sans);color:var(--muted);letter-spacing:0}
+.lead{color:var(--muted);font-size:clamp(16px,1.4vw,18px);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:var(--acc-ink);border:1px solid var(--acc);border-radius:8px;padding:12px 20px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:opacity .2s,background .2s,color .2s,border-color .2s}
+.btn:hover{opacity:.86}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--ink);opacity:1}
+.btn.light{background:#fff;color:#111;border-color:#fff}
+.btn.onvid{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.onvid:hover{border-color:#fff;opacity:1}
+.btn .ar{transition:transform .25s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+.draft{position:fixed;z-index:70;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));max-width:calc(100% - 24px);background:var(--ink);color:var(--bg);font:500 12px/1.35 var(--sans);padding:7px 12px;border-radius:6px;opacity:.9;pointer-events:none}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;border-bottom:1px solid transparent;color:#fff;transition:background .3s,color .3s,border-color .3s}
+header.top.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line);color:var(--ink)}
+header.top .in{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font:700 18px/1 var(--sans);letter-spacing:-.02em;text-decoration:none}
+.logo span{font-weight:400;opacity:.6}
+nav.main{display:flex;gap:26px;font:500 14.5px var(--sans);margin-left:auto}
+nav.main a{text-decoration:none;opacity:.85}
+nav.main a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+header.top .btn{padding:10px 16px;font-size:14px}
+header.top:not(.solid) .btn{background:#fff;color:#111;border-color:#fff}
+@media (max-width:820px){nav.main{display:none}header.top .btn{margin-left:auto}}
+
+/* scroll hero */
+.reel{position:relative;height:900vh;background:#000;color:#fff;margin-top:-64px}
+.reel .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.reel video,.reel .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .poster{transition:opacity .6s}
+.reel .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 100%)}
+.reel .beat{position:absolute;left:0;right:0;bottom:clamp(96px,14vh,150px);opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform 1.1s var(--ease);pointer-events:none}
+.reel .beat.on{opacity:1;transform:none;pointer-events:auto}
+.reel .beat .eyebrow{color:rgba(255,255,255,.8);font-size:14px}
+.reel h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.035em;max-width:14ch;margin-top:12px;text-shadow:0 1px 24px rgba(0,0,0,.25)}
+.reel h2{font-size:clamp(34px,5.2vw,68px);line-height:1.04;letter-spacing:-.03em;max-width:15ch;text-shadow:0 1px 24px rgba(0,0,0,.25)}
+.reel .beat p:not(.eyebrow){margin-top:16px;max-width:46ch;color:rgba(255,255,255,.88);font-size:clamp(16px,1.5vw,18px)}
+.reel .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hud{position:absolute;left:0;right:0;bottom:0;padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
+.hud .in{display:flex;align-items:center;gap:16px;font:500 12.5px var(--sans);color:rgba(255,255,255,.75)}
+.track{flex:1;height:2px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:#fff}
+.hint{position:absolute;left:50%;top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font:500 12px var(--sans);color:rgba(255,255,255,.8);transition:opacity .4s;display:none}
+@media (max-width:640px){.hud .cap{display:none}}
+
+/* sections */
+section{padding-block:clamp(64px,9vw,112px)}
+section.alt{background:var(--alt)}
+.shead{max-width:760px;margin-bottom:40px}
+.shead h2{margin-top:8px}
+.shead .lead{margin-top:14px}
+
+/* proof strip */
+.proofs{border-bottom:1px solid var(--line)}
+.proofs .in{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.proofs div{padding:26px 20px 26px 0}
+.proofs b{display:block;font:600 15px/1.3 var(--sans)}
+.proofs span{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+@media (max-width:820px){.proofs .in{grid-template-columns:1fr 1fr}.proofs div{padding:20px 12px 20px 0}}
+
+/* how it works */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:h}
+.how li{list-style:none;border-top:2px solid var(--ink);padding-top:18px;counter-increment:h}
+.how li::before{content:"Step " counter(h);display:block;font:600 13px var(--sans);color:var(--muted);margin-bottom:8px}
+.how p{color:var(--muted);margin-top:6px}
+ol.how{padding:0;margin:0}
+@media (max-width:820px){.how{grid-template-columns:1fr;gap:28px}}
+
+/* package cards */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.pcard{position:relative;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.pcard:hover{box-shadow:var(--shadow);border-color:var(--line2)}
+.pcard.pop{border-color:var(--ink)}
+.pcard .pm{position:relative;display:block;aspect-ratio:16/10;background:#000;overflow:hidden}
+.pcard .pm img,.pcard .pm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.pcard .pm video{opacity:0}
+.pcard.playing .pm video{opacity:1}
+.pcard .play{position:absolute;left:12px;top:12px;font:500 12px var(--sans);color:#fff;background:rgba(0,0,0,.55);padding:5px 9px;border-radius:6px}
+.pcard.playing .play{opacity:0}
+.badge{position:absolute;right:12px;top:12px;font:600 12px var(--sans);background:#fff;color:#111;padding:5px 9px;border-radius:6px}
+.pcard .pb{display:flex;flex-direction:column;gap:14px;padding:22px 22px 24px;flex:1}
+.pcard .line{color:var(--muted);font-size:15px}
+.pcard ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.pcard li{position:relative;padding-left:24px}
+.pcard li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:5px;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:6px}
+.price b{font:700 32px/1 var(--sans);letter-spacing:-.03em}
+.price small{color:var(--muted);font-size:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts .btn{flex:1}
+@media (max-width:980px){.pk{grid-template-columns:1fr;max-width:560px}}
+
+/* comparison table */
+.cmpwrap{margin-top:48px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table.cmp{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+.cmp th,.cmp td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{font-weight:600;background:var(--alt);vertical-align:bottom}
+.cmp thead th small{display:block;font-weight:500;color:var(--muted)}
+.cmp tbody tr:last-child td{border-bottom:0}
+.cmp .y{color:var(--good);font-weight:600}
+.cmp .n{color:var(--line2)}
+.cmp td small{display:block;color:var(--muted);font-size:13px}
+
+/* add-on cards */
+.ahead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.offpill{font:500 15px var(--sans);border:1px solid var(--line2);padding:10px 14px;border-radius:8px;background:var(--bg)}
+.ad{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.acard{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.acard:hover{box-shadow:var(--shadow)}
+.acard.on{border-color:var(--ink)}
+.acard .am{position:relative;display:block;aspect-ratio:16/10;background:var(--alt);overflow:hidden}
+.acard .am img{width:100%;height:100%;object-fit:cover}
+.acard .am .copy{position:absolute;inset:0;margin:0;border-radius:0;border:0}
+.acard .ab{display:flex;flex-direction:column;gap:10px;padding:20px;flex:1}
+.acard .line{color:var(--muted);font-size:15px}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:auto;padding-top:4px}
+.pr b{font:700 22px/1 var(--sans);letter-spacing:-.02em}
+.pr small{color:var(--muted);font-size:14px}
+.incl{font-size:13.5px;color:var(--muted);line-height:1.45}
+.incl b{color:var(--good);font-weight:600}
+.btn.add[aria-pressed="true"]{background:transparent;color:var(--good);border-color:var(--good)}
+.btn.add .plus{font-size:18px;line-height:0}
+.btn.add[aria-pressed="true"] .plus{display:none}
+.btn.add[aria-pressed="true"]::before{content:"";width:10px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(-45deg)}
+@media (max-width:980px){.ad{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.ad{grid-template-columns:1fr}}
+
+/* listing copy card */
+.copy{display:grid;align-content:center;gap:4px;padding:28px;background:var(--alt);border:1px solid var(--line);border-radius:var(--r);height:100%}
+.copy .k{font:600 12px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.copy .o{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line2);margin-bottom:14px;font-size:16px}
+.copy .n{font:600 clamp(17px,1.8vw,21px)/1.3 var(--sans);letter-spacing:-.01em}
+
+/* before / after */
+.ba{position:relative;margin:0;overflow:hidden;aspect-ratio:3/2;background:#000;user-select:none;touch-action:pan-y}
+.acard .ba{aspect-ratio:auto;height:100%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .ba-after{clip-path:inset(0 0 0 var(--x))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba-line i{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.ba-line i::before,.ba-line i::after{content:"";position:absolute;top:12px;border:5px solid transparent}
+.ba-line i::before{left:4px;border-right-color:#111}
+.ba-line i::after{right:4px;border-left-color:#111}
+.ba .tagl,.ba .tagr{position:absolute;top:10px;font:600 11.5px var(--sans);color:#fff;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:5px;pointer-events:none}
+.ba .tagl{left:10px}.ba .tagr{right:10px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+
+/* builder */
+.build{background:var(--alt)}
+.bgrid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px}
+.seg button{display:grid;gap:4px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;font:inherit;transition:border-color .2s,box-shadow .2s}
+.seg button b{font-weight:600;font-size:15px}
+.seg button span{color:var(--muted);font-size:13.5px}
+.seg button:hover{border-color:var(--line2)}
+.seg button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.bhd{font:600 13px var(--sans);color:var(--muted);margin:22px 0 10px}
+.bhd:first-child{margin-top:0}
+.blist{display:grid;gap:8px}
+.bitem{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color .2s}
+.bitem:hover{border-color:var(--line2)}
+.bitem input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.bitem .nm{display:grid;gap:2px;font-weight:600;font-size:15px;min-width:0}
+.bitem .nm small{font-weight:400;color:var(--muted);font-size:13.5px}
+.bitem .pp{text-align:right;font-weight:600;font-size:15px;white-space:nowrap}
+.bitem .pp s{color:var(--muted);font-weight:400;margin-right:6px}
+.bitem.inc{background:color-mix(in srgb,var(--good) 7%,var(--bg));border-color:color-mix(in srgb,var(--good) 35%,var(--line))}
+.bitem.inc .pp{color:var(--good)}
+.bitem.inc input{accent-color:var(--good)}
+.bitem.flash{animation:flash 1s var(--ease)}
+@keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.qty{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:500}
+.qty button{width:28px;height:28px;border-radius:6px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer;font:600 16px/1 var(--sans)}
+.qty output{min-width:22px;text-align:center}
+.sum{position:sticky;top:88px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:12px;box-shadow:var(--shadow)}
+.sum h3{font-size:19px}
+.sum ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.sum li{display:flex;justify-content:space-between;gap:12px}
+.sum li.dim span:last-child{color:var(--good);font-weight:500}
+.sum .empty{color:var(--muted);font-size:14.5px}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.sum .tot b{font:700 30px/1 var(--sans);letter-spacing:-.03em}
+.sum .save{color:var(--good);font-weight:600;font-size:14.5px}
+.sum .mo{color:var(--muted);font-size:14px}
+.sum .btn{width:100%}
+@media (max-width:980px){.bgrid{grid-template-columns:1fr}.sum{position:static}}
+@media (max-width:620px){.seg{grid-template-columns:1fr 1fr}}
+
+/* detail pages */
+.dhero{padding-block:40px 56px;border-bottom:1px solid var(--line)}
+.back{display:inline-block;font:500 14px var(--sans);color:var(--muted);text-decoration:none;margin-bottom:28px}
+.back:hover{color:var(--ink)}
+.dtop{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.dtop h1{margin-top:8px}
+.dtop .lead{margin-top:16px}
+figure.m{margin:0}
+figure.m video,figure.m img,figure.m .ba{width:100%;border-radius:var(--r);background:#000}
+figure.m.tall{max-width:360px;justify-self:center}
+figure.m figcaption{color:var(--muted);font-size:13.5px;margin-top:10px}
+figure.m figcaption a{color:var(--ink)}
+.dbody{display:grid;grid-template-columns:1fr 340px;gap:56px;padding-block:56px 72px;align-items:start}
+.dmain{display:grid;gap:52px;min-width:0}
+.dmain h2{font-size:24px;margin-bottom:18px}
+.ticks,.needs,.nos{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.ticks li,.needs li,.nos li{display:grid;gap:2px;padding:14px 0 14px 30px;border-bottom:1px solid var(--line);position:relative}
+.ticks li span,.needs li span{color:var(--muted);font-size:14.5px}
+.ticks li b,.needs li b,.nos li b{font-weight:600}
+.ticks li::before{content:"";position:absolute;left:4px;top:21px;width:11px;height:5px;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
+.needs li::before{content:"";position:absolute;left:5px;top:21px;width:8px;height:8px;border-radius:50%;border:2px solid var(--ink)}
+.nos li::before,.nos li::after{content:"";position:absolute;left:4px;top:24px;width:13px;height:2px;background:#b23b2b}
+.nos li::before{transform:rotate(45deg)}.nos li::after{transform:rotate(-45deg)}
+.nevernote{color:var(--muted);font-size:14.5px;margin-top:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 22px 44px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 13px/28px var(--sans);text-align:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:30px;bottom:4px;width:1px;background:var(--line2)}
+.steps p{color:var(--muted);font-size:14.5px;margin-top:2px}
+.steps .when{display:inline-block;margin-top:6px;font:500 12.5px var(--sans);color:var(--muted);background:var(--chip);padding:3px 8px;border-radius:5px}
+.side{position:sticky;top:88px}
+.pbox{border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:14px;box-shadow:var(--shadow)}
+.pbox .price{margin:0;padding:0}
+.pbox .wp{font-size:14px;color:var(--muted);margin-top:-6px}
+.pbox .wp b{color:var(--good)}
+.pbox dl{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.pbox dl div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.pbox dt{color:var(--muted)}.pbox dd{margin:0;font-weight:600;text-align:right}
+.pbox .btn{width:100%}
+.pbox .small{font-size:13.5px;color:var(--muted)}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.picker label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font-size:15px}
+.picker label:has(input:checked){border-color:var(--ink)}
+.picker input{accent-color:var(--ink);width:17px;height:17px}
+.ptot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:14.5px;color:var(--muted)}
+.ptot b{color:var(--ink)}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trio figure{margin:0}
+.trio video,.trio img{width:100%;border-radius:10px;aspect-ratio:16/9;object-fit:cover;background:#000}
+.trio figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.trio figcaption b{display:block;color:var(--ink)}
+.cmpv{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.cmpv video{width:100%;border-radius:8px;background:#000}
+.cmpv h3{margin:6px 0 10px}
+.cmpv p{color:var(--muted)}
+.sheet{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14.5px}
+.sheet .sh{display:flex;justify-content:space-between;padding:12px 16px;background:var(--alt);font:600 13px var(--sans);color:var(--muted)}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet td{padding:10px 16px;border-top:1px solid var(--line);vertical-align:top}
+.sheet td:first-child{width:72px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sheet em{display:block;font-style:normal;color:var(--muted);font-size:13px}
+.sheet .ok{padding:12px 16px;border-top:1px solid var(--line);font-weight:600}
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:72px}
+.pnav a{display:grid;gap:4px;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;text-decoration:none}
+.pnav a:hover{border-color:var(--ink)}
+.pnav a.r{text-align:right}
+.pnav span{font:500 13px var(--sans);color:var(--muted)}
+.pnav b{font-weight:600}
+@media (max-width:1020px){.dtop,.dbody{grid-template-columns:1fr}.dbody .side{order:-1;position:static}.dbody{padding-top:28px;gap:36px}.trio,.cmpv{grid-template-columns:1fr}.cmpv video{max-width:280px}}
+
+/* order, faq */
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+.fine{color:var(--muted);font-size:14px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.trust p{color:var(--muted);margin-top:6px}
+@media (max-width:820px){.trust{grid-template-columns:1fr}}
+.formwrap{display:grid;grid-template-columns:1fr 360px;gap:40px;padding-block:44px 80px;align-items:start}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f .t{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.f .w{grid-column:1/-1}
+.f textarea{min-height:110px;resize:vertical}
+.f .chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted)}
+.f .chk input{width:17px;height:17px;margin-top:3px;flex:none;accent-color:var(--ink)}
+.note{background:var(--alt);border-radius:8px;padding:12px 14px;font-size:14.5px}
+@media (max-width:900px){.formwrap{grid-template-columns:1fr}.f{grid-template-columns:1fr}#order-sum{position:static}}
+.faq{max-width:820px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 36px 20px 0;font-weight:600;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:24px;font-weight:400;color:var(--muted)}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--muted);padding:0 0 22px;max-width:68ch}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:56px calc(40px + env(safe-area-inset-bottom,0px))}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer .cols p{color:var(--muted);font-size:14.5px;margin-top:10px;max-width:40ch}
+footer h4{font-size:14px;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px}
+footer ul a{text-decoration:none;color:var(--muted)}
+footer ul a:hover{color:var(--ink)}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+@media (max-width:820px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}}
+.cta-band{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:clamp(32px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-band h2{max-width:18ch}
+.cta-band p{opacity:.75;margin-top:10px}
+.cta-band .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.cta-band .btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+
+/* entrance */
+.rise{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rise.seen{opacity:1;transform:none}
+section,.formwrap{scroll-margin-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rise{opacity:1;transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+
+/* v13b: plain video hero + extras inside package pages */
+.hero{position:relative;height:100svh;min-height:560px;background:#000;color:#fff;margin-top:-64px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
+.hero .hin{position:absolute;left:0;right:0;bottom:clamp(90px,13vh,140px)}
+.hero .eyebrow{color:rgba(255,255,255,.85);font-size:14px}
+.hero h1{font-size:clamp(40px,6.2vw,80px);line-height:1.02;letter-spacing:-.035em;max-width:14ch;margin-top:12px}
+.hero .sub{margin-top:16px;max-width:48ch;color:rgba(255,255,255,.9);font-size:clamp(16px,1.5vw,18px)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .hcap{position:absolute;left:0;right:0;text-align:right;bottom:calc(28px + env(safe-area-inset-bottom,0px));font:500 12.5px var(--sans);color:rgba(255,255,255,.7)}
+.pcard .acts .btn{flex:1}
+.extras{scroll-margin-top:80px}
+.extras .xnote{color:var(--muted);margin:-6px 0 16px}
+.extras .blist{gap:8px}
+.extras > .btn{margin-top:16px}
+.xd{font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}
+.xd:hover{color:var(--ink)}
+.bitem .pp small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.ptl{font-size:14.5px;color:var(--muted);margin:0}
+.ptl:empty{display:none}
+.ptl b{color:var(--ink);font-size:17px}
+.ptl span{display:block;color:var(--good);font-weight:600}
+.ptl.big{margin-top:16px;font-size:16px}
+.ptl.big b{font-size:24px}
+@media (max-width:640px){.hero .hcap{display:none}}
+#compare .cmpwrap{margin-top:0;background:var(--bg)}
+.cmpacts{margin-top:24px;justify-content:flex-end}
+.cmpacts .btn{flex:0 0 auto}
+.cmp thead th:nth-child(3){box-shadow:inset 0 2px 0 var(--ink)}
+@media (max-width:620px){.cmpacts .btn{flex:1 1 100%}}
+.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;z-index:1;background:var(--bg)}
+.cmp thead th:first-child{background:var(--alt)}
+.swipe{display:none;font-size:13px;color:var(--muted);margin:0 0 8px}
+@media (max-width:700px){
+  table.cmp{min-width:540px;font-size:13.5px}
+  .cmp th,.cmp td{padding:10px 8px}
+  .cmp th:first-child,.cmp td:first-child{width:118px;padding-left:12px;box-shadow:1px 0 0 var(--line)}
+  .cmp td small{font-size:11.5px}
+  .swipe{display:block}
+}
+
+.extras h2 .cnt{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:8px}
+.extras .h2b{margin-top:36px}
+.extras .allin{margin-top:14px}
+.cx{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;line-height:1.5}
+.cx b{color:var(--good);font-weight:600}
+.cx span{color:var(--ink);font-weight:500}
+
+.cmpview{padding-top:40px}
+.cmplink{display:flex;justify-content:center;margin-top:32px}
+
+.hero .wheel{position:absolute;inset:0}
+.hero .wheel video{opacity:0;transition:opacity .25s}
+.hero .wheel video.on{opacity:1}
+
+.extras .std{margin-bottom:8px}
+
+/* v24: still-photo hero, example-first package pages */
+.hero .stills{position:absolute;inset:0}
+.hero .stills img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.6s ease,transform 7.6s linear}
+.hero .stills img.on{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.hero .stills img{transition:none;transform:none}}
+.dtop.pkg{grid-template-columns:1fr;gap:28px}
+.dtop.pkg .lead{max-width:62ch}
+.dtop.pkg .m{max-width:1100px;width:100%}
+.ba.big{margin-top:16px;max-width:100%}
+.pcard .acts{display:flex;gap:10px;flex-wrap:wrap}
+.pcard .acts .btn{flex:1;justify-content:center}
+.dtop.pkg .m{max-width:960px}
+
+/* Social Media Pack sits under Signature Complete */
+
+
+/* v30: phone menu */
+header.top .menu{display:none;width:42px;height:42px;border:0;background:none;color:inherit;padding:10px;cursor:pointer;flex-direction:column;justify-content:center;gap:5px}
+header.top .menu span{display:block;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .25s}
+@media (max-width:820px){
+  header.top .in{gap:10px}
+  header.top .menu{display:flex}
+  header.top.open{background:var(--bg);color:var(--ink);border-color:var(--line)}
+  header.top.open .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  header.top.open nav.main{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  header.top.open nav.main a{padding:14px 0;font-size:17px;border-bottom:1px solid var(--line);opacity:1}
+  header.top.open nav.main a:last-child{border-bottom:0}
+  header.top.open .menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.top.open .menu span:nth-child(2){opacity:0}
+  header.top.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+/* v30: hero line no longer touches the headline on phones */
+.hero .eyebrow{line-height:1.4}
+@media (max-width:640px){.hero h1{margin-top:24px}.hero .shade{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,.25) 38%,rgba(0,0,0,.72) 100%)}}
+
+/* v31: other options row */
+.other{margin:44px 0 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.other h3{font:700 22px/1.2 var(--sans);letter-spacing:-.02em}
+.other p{color:var(--muted);font-size:15px}
+@media (min-width:981px){.pk-other .pcard{grid-column:1}}
+/* v31: contact + email handoff */
+.sel{user-select:all;-webkit-user-select:all}
+.dhero .contact{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:15px;color:var(--muted)}
+.dhero .contact b{color:var(--ink);font-weight:600}
+.dhero .contact a{text-decoration:none}
+.handoff{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg);display:grid;gap:12px}
+.handoff h3{font:700 19px/1.2 var(--sans)}
+.handoff p{color:var(--muted);font-size:15px}
+.handoff textarea{width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--ink) 4%,var(--bg));color:var(--ink);resize:vertical}
+.handoff .acts{display:flex;gap:10px;flex-wrap:wrap}
+footer .sel{word-break:break-all}
+
+/* v33: green 'Included' rows */
+.srow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border-radius:10px;padding:12px 16px;background:color-mix(in srgb,var(--good) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--good) 35%,var(--line))}
+.srow .ck{width:20px;height:20px;border-radius:50%;background:var(--good);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.srow .nm{display:grid;gap:2px;font-weight:600;font-size:15px;min-width:0}
+.srow .nm small{font-weight:400;color:var(--muted);font-size:13.5px}
+.srow .pp{color:var(--good);font-weight:600;font-size:15px;white-space:nowrap}
+.cmp td small{display:block;color:var(--muted);font-size:12px}
+@media (min-width:981px){.pk{grid-template-columns:repeat(4,1fr)}.pk-other{grid-template-columns:repeat(4,1fr)}.pk-other .pcard{grid-column:auto}}
+
+/* v36: live 3D preview */
+.p3d .p3d-mount{width:100%;min-height:200px}
+
+/* v37: plot-to-home build sequence */
+.pb-stage{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;border-radius:12px;background:#111;cursor:pointer}
+.pb-s{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.pb-s.on{opacity:1}
+.pb-s img{width:100%;height:100%;object-fit:cover;display:block}
+.pb-s.on img{animation:pbzoom 2.6s ease-out both}
+@keyframes pbzoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.pb-cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:48px clamp(14px,3vw,28px) clamp(14px,2.4vw,24px);background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;display:grid;line-height:1}
+.pb-cap b{font:700 clamp(22px,4.2vw,44px)/1 "Playfair Display",Georgia,serif;letter-spacing:.01em}
+.pb-cap i{font:italic 500 clamp(16px,2.6vw,26px)/1.2 "Playfair Display",Georgia,serif;color:#f3d79a;margin-top:4px}
+.pb-dots{position:absolute;right:clamp(10px,2vw,18px);top:50%;transform:translateY(-50%);display:grid;gap:7px}
+.pb-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
+.pb-dots button.on{background:#fff;transform:scale(1.3)}
+.pb-stage.paused::after{content:"Paused";position:absolute;top:10px;left:12px;font:600 11px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.pb-s,.pb-s.on img{transition:none;animation:none}}
+
+/* v38: staging sliders */
+.stg{display:grid;gap:14px}
+.stg .ba{margin:0}
+.stg-cap{margin:0;font-size:.9rem;opacity:.85}
+
+/* v41: home showcase band */
+.show{background:#0f1216;color:#f4efe6;padding-block:clamp(40px,7vw,88px)}
+.show-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.show-v{border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);aspect-ratio:16/9;max-width:100%;background:#000}
+.show-v video{width:100%;height:100%;object-fit:cover;display:block}
+.show-t h2{font:700 clamp(26px,3.4vw,42px)/1.08 "Playfair Display",Georgia,serif;margin:.2em 0 .45em;text-wrap:balance}
+.show-t p{color:#d9d2c5;max-width:46ch}
+.show-t .eyebrow{color:#f3d79a}
+.show-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.show-links .tl{color:#f3d79a;text-decoration:underline;text-underline-offset:3px}
+.show-cap{font-size:.8rem;opacity:.6;margin-top:14px}
+@media (max-width:820px){.show-in{grid-template-columns:1fr}}
+.show .btn{background:#f4efe6;color:#111;border-color:#f4efe6}
+.show{padding-block:clamp(36px,5vw,64px)}
+
+/* v42: listing makeover before/after */
+.lm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lm-col{padding:clamp(16px,2.4vw,26px);border-radius:var(--r);border:1px solid var(--line);min-width:0}
+.lm-b{background:var(--alt);color:var(--muted)}
+.lm-n{background:var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.lm-k{font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px;color:var(--muted)}
+.lm-t{font:600 clamp(16px,1.7vw,20px)/1.3 var(--sans);margin:0 0 10px}
+.lm-b .lm-t{text-decoration:line-through;text-decoration-color:var(--line2)}
+.lm-d{margin:0 0 12px;line-height:1.55;font-size:15px}
+.lm-a{margin:0 0 10px;font-size:14px}.lm-a span{display:block;font-size:12.5px;color:var(--muted)}
+.lm-r{margin:0;font-size:14px;font-style:italic}
+@media (max-width:700px){.lm-grid{grid-template-columns:1fr}}
+
+/* v43: package 'What it is' */
+.about p{margin:0 0 14px;line-height:1.65;font-size:16.5px;max-width:68ch}
+.about .exm{margin-top:20px;padding:16px 20px;border-left:3px solid var(--fg,#111);background:var(--alt);border-radius:0 var(--r) var(--r) 0;max-width:68ch}
+.about .exm p{margin:0;font-size:15px;line-height:1.6}
+.about .exk{font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px!important}
+.extras .xrow small{line-height:1.45}
+
+/* v45: four-way showcase */
+.four{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ft{position:relative;display:block;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:#111;text-decoration:none;color:#fff}
+.ft img,.ft video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ft:hover img,.ft:hover video{transform:scale(1.03)}
+.ft span{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 20px;background:linear-gradient(transparent,rgba(0,0,0,.7));display:grid;gap:4px}
+.ft b{font:650 clamp(20px,2.2vw,28px)/1.1 var(--sans);letter-spacing:-.02em}
+.ft i{font-style:normal;font-size:15px;opacity:.88}
+@media (max-width:700px){.four{grid-template-columns:1fr}}
+
+/* v46: never hide content behind a scroll reveal (failed inside the claude.ai viewer) */
+.rise,.rise.seen{opacity:1!important;transform:none!important}
+
+/* v50: terms page */
+.terms h3{font:650 19px/1.3 var(--sans);margin:28px 0 8px}
+.terms h3:first-child{margin-top:0}
+.terms p{padding:0 0 4px}
+
+/* v51 (30 Nov): phone layout. Everything a size smaller, and lists of cards
+   (packages, showcase, photo services, Included, Add extras) swipe sideways
+   instead of stacking. The next card peeks in from the right as the hint. */
+@media (max-width:700px){
+  body{font-size:15px;line-height:1.55}
+  h1{font-size:30px}
+  h2{font-size:23px}
+  h3{font-size:17px}
+  .lead{font-size:15px}
+  .eyebrow{font-size:12px}
+  section{padding-block:40px}
+  .shead{margin-bottom:22px}
+  .shead .lead{margin-top:10px}
+  .btn{padding:10px 14px;font-size:14px}
+  .hero{height:80svh;min-height:500px}
+  .hero .hin{bottom:44px}
+  .hero h1{font-size:32px;margin-top:14px}
+  .hero .sub{font-size:15px;margin-top:12px}
+  .hero .cta{margin-top:18px}
+  .dhero{padding-block:18px 28px}
+  .dtop.pkg{gap:18px}
+  .dbody{padding-block:22px 44px;gap:26px}
+  .dmain{gap:32px}
+  .dmain h2{font-size:19px;margin-bottom:12px}
+  .about p{font-size:15px;margin-bottom:10px}
+  .about .exm{padding:12px 14px;margin-top:14px}
+  .about .exm p{font-size:14px}
+  .pbox{padding:16px;gap:10px}
+  .pbox dl div{padding:8px 0;font-size:13.5px}
+  .price b{font-size:25px}
+  .price small{font-size:13px}
+  .pcard .pb{padding:14px 14px 16px;gap:10px}
+  .pcard .line{font-size:14px}
+  .pcard ul{font-size:13.5px;gap:6px}
+  .pcard .cx{font-size:12.5px;padding-top:10px}
+  .pcard .acts{gap:8px}
+  .pcard .acts .btn{padding:9px 10px;font-size:13px}
+  .other{margin:30px 0 12px}
+  .other h3{font-size:18px}
+  .other p{font-size:14px}
+  .ft span{padding:36px 14px 12px}
+  .ft b{font-size:18px}
+  .ft i{font-size:13px}
+  .faq summary{font-size:15.5px;padding:15px 32px 15px 0}
+  .faq p{font-size:14.5px}
+  .extras .xnote{font-size:14px;margin:-4px 0 12px}
+  .extras .h2b{margin-top:26px}
+  .extras h2 .cnt{font-size:12.5px}
+  .sum{padding:16px}
+  .sum .tot b{font-size:24px}
+  footer{font-size:14px}
+
+  /* sideways rails (grid columns must be allowed to shrink, or a rail widens the page) */
+  .dbody,.dtop{grid-template-columns:minmax(0,1fr)}
+  .dmain>*,.extras{min-width:0}
+  .pk,.pk.pk-other,.four,.extras .blist{
+    display:grid;grid-template-columns:none;grid-auto-flow:column;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    max-width:none;gap:10px;
+    margin-inline:-20px;padding:2px 20px 6px;scroll-padding-inline:20px}
+  .pk::-webkit-scrollbar,.four::-webkit-scrollbar,.extras .blist::-webkit-scrollbar{display:none}
+  .pk>*,.four>*,.extras .blist>*{scroll-snap-align:start}
+  .pk{grid-auto-columns:76%}
+  .four{grid-auto-columns:72%}
+  .ft{aspect-ratio:4/3}
+
+  /* Included: small two-row chips */
+  .extras .blist:has(.srow){grid-auto-columns:46%;align-items:stretch}
+  .srow{grid-template-columns:auto 1fr;gap:10px;padding:10px 12px;align-items:start}
+  .srow .nm{font-size:13.5px}
+  .srow .nm small{display:none}
+  .srow .pp{display:none}
+  .srow .ck{width:18px;height:18px;font-size:11px;margin-top:1px}
+  .extras .blist .bitem.inc{grid-template-columns:auto 1fr}
+
+  /* Add extras: one row of tick cards, price under the name */
+  .extras .blist:has(.bitem:not(.inc)){grid-auto-columns:68%}
+  .bitem{grid-template-columns:auto 1fr;grid-template-areas:"ck nm" ". pp";gap:6px 10px;padding:12px;align-items:start;align-content:start}
+  .bitem input{grid-area:ck;margin-top:2px}
+  .bitem .nm{grid-area:nm;font-size:14px}
+  .bitem .nm small{font-size:12.5px;line-height:1.4}
+  .bitem .pp{grid-area:pp;text-align:left;font-size:14px}
+  .extras .blist:has(.srow) .bitem{padding:10px 12px;grid-template-areas:"ck nm" ". pp";gap:2px 10px}
+  .extras .blist:has(.srow) .bitem .nm{font-size:13.5px}
+  .extras .blist:has(.srow) .bitem .nm small{display:none}
+  .extras .blist:has(.srow) .bitem .pp{font-size:12.5px}
+  .pnav b{font-size:15px}
+  .pnav a{padding:12px 14px}
+}
+
+/* v52 (30 Nov): order flow, thanks, details */
+[hidden]{display:none!important}
+.ohero{padding-bottom:28px}
+.ohero .lead{margin-top:12px}
+.osteps{list-style:none;margin:22px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap;counter-reset:os}
+.osteps li{counter-increment:os;font:600 13.5px var(--sans);color:var(--muted);padding:7px 12px 7px 8px;border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;gap:8px}
+.osteps li::before{content:counter(os);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--muted);font-size:12px}
+.osteps li.on{color:var(--ink);border-color:var(--ink)}
+.osteps li.on::before{background:var(--ink);color:var(--bg)}
+.osteps li.done::before{content:"✓";background:var(--good);color:#fff}
+.oform{padding-block:32px 40px}
+.oform>form,.obar-in{max-width:880px}
+.ostep{padding-block:0}
+.oex h3 .cnt{font-size:13px;font-weight:500;color:var(--muted);margin-left:8px}
+.ostep h2,#df h2{font-size:24px;margin:0 0 16px;outline:none}
+#df h2{margin-top:36px}
+.ostep h3,#df h3{font:650 17px/1.3 var(--sans);margin:26px 0 10px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.opk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ocard{display:grid;gap:4px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;font:inherit;min-height:44px;transition:border-color .2s,box-shadow .2s}
+.ocard b{font-size:15px}
+.ocard span{color:var(--muted);font-size:13px;line-height:1.35}
+.ocard i{font-style:normal;font-weight:650;margin-top:4px}
+.ocard:hover{border-color:var(--line2)}
+.ocard[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.oitem{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:48px}
+.oitem:has(input:checked){border-color:var(--ink)}
+.oitem input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.oitem .nm{font-weight:600;font-size:15px}
+.oitem .pp{font-weight:600;white-space:nowrap}
+.oitem .pp s{color:var(--muted);font-weight:400;margin-right:6px}
+.ovar-in{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ocount{display:grid;gap:6px;font-weight:600;font-size:14.5px;max-width:220px;margin-top:22px}
+.opt{font-weight:400;color:var(--muted)}
+.hint{font-weight:400;font-size:13px;color:var(--muted)}
+.err{color:#b23b2b;font-weight:500;font-size:13.5px}
+p.err{margin-top:12px}
+[aria-invalid="true"]{border-color:#b23b2b!important;outline-color:#b23b2b}
+.f select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;width:100%}
+.orev{border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px;margin-bottom:18px}
+.olines,.tk-lines{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.olines li,.tk-lines li{display:flex;justify-content:space-between;gap:12px}
+.olines li.dim span:last-child,.tk-lines li.dim span:last-child{color:var(--good);font-weight:500}
+.orev .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.orev .tot b{font:700 26px/1 var(--sans)}
+.osplit{display:grid;gap:4px;background:var(--alt);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.osplit p{display:flex;justify-content:space-between;gap:12px;margin:0}
+.osplit p:first-child b{font-size:17px}
+.orev .mo{color:var(--muted);font-size:14px}
+.oform .chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted)}
+.oform .chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ink)}
+.opay{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.opay .btn{min-height:48px}
+.opay .small{flex-basis:100%;margin:0;color:var(--muted);font-size:13.5px}
+.trust-line{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+.trust-line b{color:var(--ink)}
+.ofail{margin-top:18px;border:1px solid #b23b2b;border-radius:12px;padding:16px;display:grid;gap:10px}
+.ofail h3{margin:0!important;color:#b23b2b}
+.otext{width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--alt);color:var(--ink)}
+.obar{position:sticky;bottom:0;z-index:20;margin-top:28px;background:var(--bg);box-shadow:0 -8px 20px -12px rgba(0,0,0,.18);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.obar-in{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.obar-t{display:grid;gap:1px;min-width:0}
+.obar-n{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obar-tot{font:700 22px/1.1 var(--sans)}
+.obar-dep{font-size:12.5px;color:var(--good);font-weight:600}
+.obar-b{display:flex;gap:8px;flex:none}
+.obar .btn{min-height:46px;min-width:90px}
+/* thanks */
+.tk{display:grid;grid-template-columns:1fr 340px;gap:40px;padding-block:32px 72px;align-items:start}
+.tk h2{font-size:22px;margin-bottom:16px}
+.tk-steps{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:14px;counter-reset:tk}
+.tk-steps li{counter-increment:tk;position:relative;padding:14px 16px 14px 52px;border:1px solid var(--line);border-radius:10px;display:grid;gap:6px}
+.tk-steps li::before{content:counter(tk);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 13px var(--sans)}
+.tk-steps span{color:var(--muted);font-size:14.5px}
+.tk-steps .btn{justify-self:start;margin-top:4px}
+.tk-sum{position:static}
+.tk-split{color:var(--good);font-weight:600;font-size:14px}
+.tk-sum .acts{display:flex;gap:8px;flex-wrap:wrap}
+/* details */
+.drooms{display:grid;gap:8px;margin-bottom:10px}
+.drow{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px}
+.dsend{margin-top:24px;min-height:48px}
+.dok{margin-top:20px;border:1px solid var(--good);border-radius:12px;padding:16px;background:color-mix(in srgb,var(--good) 7%,var(--bg))}
+.dok h3{margin:0 0 6px!important;outline:none}
+@media (max-width:820px){.opk{grid-template-columns:1fr 1fr}.tk{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .oform{padding-block:20px 24px}
+  .ostep h2,#df h2{font-size:20px}
+  .osteps{margin-top:14px;gap:6px}
+  .osteps li{font-size:12px;padding:5px 9px 5px 6px}
+  .opk{gap:8px}
+  .ocard{padding:11px}
+  .ocard b{font-size:14px}.ocard span{font-size:12px}
+  .oex-in{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:2px 20px 6px;scroll-padding-inline:20px;gap:10px}
+  .oex-in::-webkit-scrollbar{display:none}
+  .oex-in .oitem{scroll-snap-align:start;grid-template-columns:auto 1fr;grid-template-areas:"ck nm" ". pp";align-items:start;gap:6px 10px}
+  .oex-in .oitem input{grid-area:ck;margin-top:2px}.oex-in .oitem .nm{grid-area:nm;font-size:14px}.oex-in .oitem .pp{grid-area:pp}
+  .ovar-in{grid-template-columns:1fr}
+  .drow{grid-template-columns:1fr 1fr}
+  .drow input:last-child{grid-column:1/-1}
+  .obar .btn{min-width:76px;padding:10px 12px}
+  .opay .btn{flex:1 1 100%}
+}
+
+/* v53 (30 Nov, review fixes) */
+/* compare: one card per package on phones */
+.ccards{display:none}
+.ccard{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);padding:16px;display:grid;gap:10px;align-content:start}
+.ccard h3{font-size:18px}
+.ccard .cprice{font:700 22px/1 var(--sans);margin:0}
+.ccard dl{margin:0;display:grid;border-top:1px solid var(--line)}
+.ccard dl div{display:grid;gap:2px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.ccard dt{color:var(--muted)}.ccard dd{margin:0;font-weight:600}
+.ccard .y{color:var(--good)}.ccard .n{color:var(--muted);font-weight:400}
+@media (max-width:700px){
+  #v-compare .cmpwrap,#v-compare .swipe{display:none}
+  .ccards{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:2px 20px 8px;scroll-padding-inline:20px}
+  .ccards::-webkit-scrollbar{display:none}
+  .ccard{scroll-snap-align:start}
+}
+/* included extras inside a package: same green tick as the other included rows */
+.extras .bitem.inc input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:0;background:var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;opacity:1}
+/* hero text: darker behind the words */
+.hero .shade{background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,0) 75%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.7) 100%)}
+@media (max-width:640px){.hero .shade{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,.3) 38%,rgba(0,0,0,.78) 100%)}}
+.ohint{color:var(--muted);font-size:14px;margin-top:12px}
+.handoff-ok h3{color:var(--ink)!important}
+.handoff-ok{border-color:var(--line)!important}
+.which{margin-top:10px}.which b{color:var(--ink)}
+
+/* v59: product cards (approved mock) */
+.ncard .pb{gap:11px;padding:16px 18px 18px}
+.ncard .best{justify-self:start;align-self:flex-start;font:600 12px/1.3 var(--sans);color:var(--good);background:color-mix(in srgb,var(--good) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--good) 30%,var(--bg));padding:4px 9px;border-radius:999px}
+.ncard h3{font-size:21px}
+.ncard .line{font-size:14.5px}
+.ncard ul{font-size:14px;gap:6px}
+.ncard .watch{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.6);color:#fff;font:600 13px var(--sans);padding:6px 11px 6px 9px;border-radius:999px;transition:opacity .3s}
+.ncard .watch i{width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.ncard .slen{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font:600 12px var(--sans);padding:4px 8px;border-radius:6px}
+.ncard.playing .watch{opacity:0}
+.ncard .meta{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px;margin-top:auto}
+.ncard .meta div{flex:1;padding:8px 4px;text-align:center;display:grid;gap:1px;min-width:0}
+.ncard .meta div+div{border-left:1px solid var(--line)}
+.ncard .meta b{font-size:13px;line-height:1.25}.ncard .meta span{color:var(--muted)}
+.ncard .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ncard .price{margin:0;padding:0;display:grid;gap:2px}
+.ncard .price b{font-size:27px}
+.ncard .acts{display:flex;gap:8px;flex:0 0 auto}
+.ncard .acts .btn{flex:0 0 auto;padding:10px 14px}
+.price s{color:var(--muted);font-weight:500;font-size:.62em;margin-right:4px;text-decoration-thickness:1.5px}
+.pbox .price{flex-wrap:wrap}
+.ocard i s{color:var(--muted);font-weight:400;font-size:.85em;margin-right:3px}
+.cmp thead th small s{margin-right:4px}
+@media (max-width:700px){.ncard .price b{font-size:23px}.ncard .acts .btn{padding:9px 12px;font-size:13.5px}.ncard .meta{font-size:11.5px}.ncard .meta b{font-size:12px}}
+.ncard .price{display:block}
+.ncard .price s{font-size:17px;font-weight:600;margin-right:6px}
+.ncard .price small{display:block;margin-top:2px}
+
+</style>
+<header class="top" id="hdr"><div class="in">
+  <a class="logo" href="#top">WalkThrough<span>Studios</span></a>
+  <nav class="main" id="nav" aria-label="Sections"><a href="#packages">Packages</a><a href="#compare">Compare plans</a><a href="#faq">Questions</a><a href="#order">Contact</a></nav>
+  <a class="btn" href="#order">Order</a>
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</div></header>
+<main class="view" id="v-home" data-view="home">
+<div class="hero" id="top">
+  <div class="stills" aria-hidden="true"><img src="media/hp0.jpg" alt="" class=on fetchpriority=high><img src="media/hp1.jpg" alt="" loading=lazy><img src="media/hp2.jpg" alt="" loading=lazy><img src="media/hp3.jpg" alt="" loading=lazy><img src="media/hp4.jpg" alt="" loading=lazy></div>
+  <div class="shade"></div>
+  <div class="in hin">
+    <p class="eyebrow">For Stayz, Airbnb and Booking.com hosts</p>
+    <h1>Video and photos that sell your stay.</h1>
+    <p class="sub">Made from the listing photos you already have, for your Stayz, Airbnb and Booking.com listing and your socials. No shoot, no visit.</p>
+    <div class="cta"><a class="btn light" href="#packages">See packages</a></div>
+  </div>
+  <p class="hcap in">Byron Bay beach house · its own listing photos</p>
+</div>
+<section id="packages"><div class="in">
+  <div class="shead"><p class="eyebrow">Packages</p><h2>Four packages. One price per property.</h2>
+  <p class="lead">The four package examples were all made from one Byron Bay listing's photos. Nothing was filmed. Open a package to see everything in it and add extras. Prices in AUD.</p></div>
+  <div class="pk"><article class="pcard rise ncard" data-preview>
+  <a class="pm" href="#slideshow" tabindex="-1" aria-hidden="true"><img src="media/t_slideshow.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/slideshow.mp4"></video><span class="watch"><i></i>Watch the sample</span><span class="slen">0:23</span></a>
+  <div class="pb">
+    <span class="best">Best for Instagram, your own site and guest messages</span>
+    <h3>Stay Slideshow</h3>
+    <p class="line">Your listing photos, polished and gently moving.</p>
+    <ul><li>Photos redone to a studio finish</li><li>A small, gentle move on every photo</li><li>Smooth transitions between photos</li></ul>
+    <div class="meta"><div><b>20-45 s</b><span>length</span></div><div><b>48 hours</b><span>ready in</span></div><div><b>Wide + vertical</b><span>formats</span></div></div>
+    <div class="foot"><p class="price"><s>$149</s> <b>$129</b><small>launch price · half now</small></p><div class="acts"><a class="btn ghost" href="#slideshow">Details</a><a class="btn" href="#order" data-order="slideshow">Order</a></div></div>
+  </div>
+</article><article class="pcard rise ncard" data-preview>
+  <a class="pm" href="#walkthrough" tabindex="-1" aria-hidden="true"><img src="media/t_rooms.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/rooms_prev.mp4"></video><span class="watch"><i></i>Watch the sample</span><span class="slen">0:28</span></a>
+  <div class="pb">
+    <span class="best">Best for Instagram, TikTok and your booking site</span>
+    <h3>Stay Walkthrough</h3>
+    <p class="line">A camera glides through every room, one room at a time.</p>
+    <ul><li>Drone-style move through every room</li><li>A soft fade between rooms</li><li>Listing words and 3 social clips included</li></ul>
+    <div class="meta"><div><b>25-45 s</b><span>length</span></div><div><b>48 hours</b><span>ready in</span></div><div><b>Wide + vertical</b><span>formats</span></div></div>
+    <div class="foot"><p class="price"><s>$329</s> <b>$249</b><small>launch price · half now</small></p><div class="acts"><a class="btn ghost" href="#walkthrough">Details</a><a class="btn" href="#order" data-order="walkthrough">Order</a></div></div>
+  </div>
+</article><article class="pcard rise ncard" data-preview>
+  <a class="pm" href="#flight" tabindex="-1" aria-hidden="true"><img src="media/t_complete2.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/complete.mp4"></video><span class="watch"><i></i>Watch the sample</span><span class="slen">1:19</span></a>
+  <div class="pb">
+    <span class="best">Best for premium homes and your booking site</span>
+    <h3>Signature Flight</h3>
+    <p class="line">One flowing flight from the front door to the last room.</p>
+    <ul><li>One unbroken take, front door to last room</li><li>Planned room by room before we start</li><li>Listing words and 5 social clips included</li></ul>
+    <div class="meta"><div><b>60-90 s</b><span>length</span></div><div><b>48 hours</b><span>ready in</span></div><div><b>Wide + vertical</b><span>formats</span></div></div>
+    <div class="foot"><p class="price"><s>$549</s> <b>$449</b><small>launch price · half now</small></p><div class="acts"><a class="btn ghost" href="#flight">Details</a><a class="btn" href="#order" data-order="flight">Order</a></div></div>
+  </div>
+</article><article class="pcard rise ncard" data-preview>
+  <a class="pm" href="#ultimate" tabindex="-1" aria-hidden="true"><img src="media/plotbuild_poster.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/plotbuild_prev.mp4"></video><span class="watch"><i></i>Watch the sample</span><span class="slen">0:29</span></a>
+  <div class="pb">
+    <span class="best">Best for new builds and premium homes</span>
+    <h3>Signature Ultimate</h3>
+    <p class="line">The flight, plus your house building itself and a 3D walk-through.</p>
+    <ul><li>Everything in Signature Flight</li><li>Plot to Home and 3D tap-to-walk</li><li>Day to dusk and 3 months of your own page</li></ul>
+    <div class="meta"><div><b>60-90 s</b><span>length</span></div><div><b>48 hours</b><span>ready in</span></div><div><b>Wide + vertical</b><span>formats</span></div></div>
+    <div class="foot"><p class="price"><s>$789</s> <b>$689</b><small>launch price · half now</small></p><div class="acts"><a class="btn ghost" href="#ultimate">Details</a><a class="btn" href="#order" data-order="ultimate">Order</a></div></div>
+  </div>
+</article></div>
+  <div class="other"><h3>Add more to any package</h3><p>Our biggest extras. Tap one to see it.</p></div><div class="four"><a class="ft" href="#plot-3d"><video src="media/plotbuild_prev.mp4" poster="media/plotbuild_poster.jpg" muted loop playsinline data-auto preload="none"></video><span><b>Plot to Home</b><i>Watch the house build itself on its block</i></span></a><a class="ft" href="#walk-3d"><img src="media/walk3d_thumb.jpg" alt="" loading="lazy"><span><b>3D tap-to-walk</b><i>Guests walk your floor plan on their phone</i></span></a><a class="ft" href="#twilight"><video src="media/dusk.mp4" poster="media/dusk_poster.jpg" muted loop playsinline data-auto preload="none"></video><span><b>Day to dusk</b><i>The lights come on, photos or video</i></span></a><a class="ft" href="#social-pack"><img src="media/posts.jpg" alt="" loading="lazy"><span><b>Social Media Pack</b><i>21 posts, stories and teasers</i></span></a></div><div class="other"><h3>If you don't want videos, just photos</h3><p>Photo-only services. Add any of them to a package too.</p></div>
+  <div class="pk pk-other"><article class="pcard rise ncard sp" data-preview>
+  <a class="pm" href="#social-pack" tabindex="-1" aria-hidden="true"><img src="media/posts.jpg" alt="" loading="lazy"></a>
+  <div class="pb">
+    <span class="best">Best for keeping your socials busy</span>
+    <h3>Social Media Pack</h3>
+    <p class="line">21 posts, stories and teasers from your photos.</p>
+    <ul><li>21 pieces across up to 3 platforms</li><li>Posts, stories or teasers: your mix</li><li>Captions and hashtags written for you</li></ul>
+    <div class="meta"><div><b>21</b><span>pieces</span></div><div><b>12 hours</b><span>ready in</span></div><div><b>Up to 3</b><span>platforms</span></div></div>
+    <div class="foot"><p class="price"><b>$114</b><small>per property</small></p><div class="acts"><a class="btn ghost" href="#social-pack">Details</a><a class="btn" href="#order" data-order="social-pack">Order</a></div></div>
+  </div>
+</article><article class="pcard rise ncard sp" data-preview>
+  <a class="pm" href="#photo-optimizer" tabindex="-1" aria-hidden="true"><img src="media/polish_after.jpg" alt="" loading="lazy"></a>
+  <div class="pb">
+    <span class="best">Best for Airbnb and Booking.com photos</span>
+    <h3>Photo editing</h3>
+    <p class="line">Every listing photo fixed and matched, ready to upload.</p>
+    <ul><li>Up to 30 photos for $30</li><li>Under 10 photos? $3 a photo</li><li>Empty rooms furnished, marked as staged: $19 a room</li></ul>
+    <div class="meta"><div><b>Up to 30</b><span>photos</span></div><div><b>4 hours</b><span>ready in</span></div><div><b>$3 a photo</b><span>under 10</span></div></div>
+    <div class="foot"><p class="price"><b>$30</b><small>per listing, up to 30 photos</small></p><div class="acts"><a class="btn ghost" href="#photo-optimizer">Details</a><a class="btn" href="#order" data-order="photo-optimizer">Order</a></div></div>
+  </div>
+</article><article class="pcard rise ncard sp" data-preview>
+  <a class="pm" href="#twilight" tabindex="-1" aria-hidden="true"><img src="media/dusk_poster.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/dusk.mp4"></video><span class="watch"><i></i>Watch the sample</span></a>
+  <div class="pb">
+    <span class="best">Best for a cover photo that stands out</span>
+    <h3>Day to dusk</h3>
+    <p class="line">Your outside photos turned to dusk, lights on.</p>
+    <ul><li>Up to 4 outside photos turned to dusk: $49</li><li>Or a 10-second video, day fading to dusk: $79</li><li>Same house and garden; only the sky and lights change</li></ul>
+    <div class="meta"><div><b>3 hours</b><span>photos</span></div><div><b>6 hours</b><span>video</span></div><div><b>Up to 4</b><span>outside shots</span></div></div>
+    <div class="foot"><p class="price"><b>$49</b><small>4 photos, or $79 as a video</small></p><div class="acts"><a class="btn ghost" href="#twilight">Details</a><a class="btn" href="#order" data-order="twilight">Order</a></div></div>
+  </div>
+</article></div>
+  <div class="cmplink"><a class="btn ghost" href="#compare">Compare plans</a></div>
+</div></section>
+</main>
+<main class="view" id="v-compare" data-view="compare" data-title="Compare plans" hidden><section class="cmpview"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="shead"><p class="eyebrow">Compare plans</p><h2>What each package includes.</h2>
+  <p class="lead">Everything side by side. The basics are in every package. Extras not included can be added at package prices.</p>
+  <p class="lead which"><b>Walkthrough or Flight?</b> Walkthrough gives every room its own short shot, joined by soft fades. Flight is one camera move through the whole house, front door to the last room, planned on your floor plan.</p></div>
+  <p class="swipe">Swipe the table sideways to see all four →</p>
+  <div class="cmpwrap"><table class="cmp"><thead><tr><th>Compare packages</th><th>Stay Slideshow<small><s>$149</s> $129</small></th><th>Stay Walkthrough<small><s>$329</s> $249</small></th><th>Signature Flight<small><s>$549</s> $449</small></th><th>Signature Ultimate<small><s>$789</s> $689</small></th></tr></thead><tbody><tr><td>Video style</td><td>Your photos, gently moving</td><td>Drone-style move, room by room</td><td>One continuous flight</td><td>Continuous flight + 3D model</td></tr><tr><td>Length</td><td>20-45 s</td><td>25-45 s</td><td>60-90 s</td><td>60-90 s</td></tr><tr><td>Ready in</td><td>48 hours</td><td>48 hours</td><td>48 hours</td><td>48 hours</td></tr><tr><td>Between rooms</td><td>Smooth photo transitions</td><td>A soft fade</td><td>No cuts at all</td><td>No cuts at all</td></tr><tr><td>Photo optimizer and photo reordering</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr><tr><td>Wide and vertical files, room callouts, music</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr><tr><td>Every frame checked against your photos</td><td class="n">—</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr><tr><td>Route planned and approved before we start</td><td class="n">—</td><td class="n">—</td><td class="y">Included</td><td class="y">Included</td></tr><tr><td>Social clips</td><td><small>Add the Social Media Pack</small></td><td><span class="y">3 clips</span></td><td><span class="y">5 clips</span></td><td><span class="y">5 clips</span></td></tr><tr><td>Listing title and description</td><td class="n">—</td><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr><tr><td>Plot to Home</td><td><small>Add for</small>$195</td><td><small>Add for</small>$195</td><td><small>Add for</small>$195</td><td class="y">Included</td></tr><tr><td>3D tap-to-walk</td><td><small>Add for</small>$174</td><td><small>Add for</small>$174</td><td><small>Add for</small>$174</td><td class="y">Included</td></tr><tr><td>Social Media Pack</td><td><small>Add for</small>$79</td><td><small>Add for</small>$79</td><td><small>Add for</small>$79</td><td><small>Add for</small>$79</td></tr><tr><td>Day to dusk</td><td><small>Add for</small>$34</td><td><small>Add for</small>$34</td><td><small>Add for</small>$34</td><td class="y">Included</td></tr><tr><td>Rush delivery</td><td><small>Add for</small>$80</td><td><small>Add for</small>$80</td><td><small>Add for</small>$80</td><td><small>Add for</small>$80</td></tr><tr><td>Your own page</td><td><small>Add for</small>$10/mo</td><td><small>Add for</small>$10/mo</td><td><span class="y">1 month free</span></td><td><span class="y">3 months free</span></td></tr><tr><td>Custom job</td><td><small>Ask us</small></td><td><small>Ask us</small></td><td><small>Ask us</small></td><td><small>Ask us</small></td></tr></tbody></table></div><div class="ccards"><article class="ccard"><h3>Stay Slideshow</h3><p class="cprice">$129</p><dl><div><dt>Video style</dt><dd>Your photos, gently moving</dd></div><div><dt>Length</dt><dd>20-45 s</dd></div><div><dt>Ready in</dt><dd>48 hours</dd></div><div><dt>Between rooms</dt><dd>Smooth photo transitions</dd></div><div><dt>Photo optimizer and photo reordering</dt><dd><span class="y">Included</span></dd></div><div><dt>Wide and vertical files, room callouts, music</dt><dd><span class="y">Included</span></dd></div><div><dt>Every frame checked against your photos</dt><dd><span class="n">Not included</span></dd></div><div><dt>Route planned and approved before we start</dt><dd><span class="n">Not included</span></dd></div><div><dt>Social clips</dt><dd><small>Add the Social Media Pack</small></dd></div><div><dt>Listing title and description</dt><dd><span class="n">Not included</span></dd></div><div><dt>Plot to Home</dt><dd>Add for $195</dd></div><div><dt>3D tap-to-walk</dt><dd>Add for $174</dd></div><div><dt>Social Media Pack</dt><dd>Add for $79</dd></div><div><dt>Day to dusk</dt><dd>Add for $34</dd></div><div><dt>Rush delivery</dt><dd>Add for $80</dd></div><div><dt>Your own page</dt><dd>Add for $10/mo</dd></div><div><dt>Custom job</dt><dd><small>Ask us</small></dd></div></dl><a class="btn" href="#slideshow">See Stay Slideshow</a></article><article class="ccard"><h3>Stay Walkthrough</h3><p class="cprice">$249</p><dl><div><dt>Video style</dt><dd>Drone-style move, room by room</dd></div><div><dt>Length</dt><dd>25-45 s</dd></div><div><dt>Ready in</dt><dd>48 hours</dd></div><div><dt>Between rooms</dt><dd>A soft fade</dd></div><div><dt>Photo optimizer and photo reordering</dt><dd><span class="y">Included</span></dd></div><div><dt>Wide and vertical files, room callouts, music</dt><dd><span class="y">Included</span></dd></div><div><dt>Every frame checked against your photos</dt><dd><span class="y">Included</span></dd></div><div><dt>Route planned and approved before we start</dt><dd><span class="n">Not included</span></dd></div><div><dt>Social clips</dt><dd><span class="y">3 clips</span></dd></div><div><dt>Listing title and description</dt><dd><span class="y">Included</span></dd></div><div><dt>Plot to Home</dt><dd>Add for $195</dd></div><div><dt>3D tap-to-walk</dt><dd>Add for $174</dd></div><div><dt>Social Media Pack</dt><dd>Add for $79</dd></div><div><dt>Day to dusk</dt><dd>Add for $34</dd></div><div><dt>Rush delivery</dt><dd>Add for $80</dd></div><div><dt>Your own page</dt><dd>Add for $10/mo</dd></div><div><dt>Custom job</dt><dd><small>Ask us</small></dd></div></dl><a class="btn" href="#walkthrough">See Stay Walkthrough</a></article><article class="ccard"><h3>Signature Flight</h3><p class="cprice">$449</p><dl><div><dt>Video style</dt><dd>One continuous flight</dd></div><div><dt>Length</dt><dd>60-90 s</dd></div><div><dt>Ready in</dt><dd>48 hours</dd></div><div><dt>Between rooms</dt><dd>No cuts at all</dd></div><div><dt>Photo optimizer and photo reordering</dt><dd><span class="y">Included</span></dd></div><div><dt>Wide and vertical files, room callouts, music</dt><dd><span class="y">Included</span></dd></div><div><dt>Every frame checked against your photos</dt><dd><span class="y">Included</span></dd></div><div><dt>Route planned and approved before we start</dt><dd><span class="y">Included</span></dd></div><div><dt>Social clips</dt><dd><span class="y">5 clips</span></dd></div><div><dt>Listing title and description</dt><dd><span class="y">Included</span></dd></div><div><dt>Plot to Home</dt><dd>Add for $195</dd></div><div><dt>3D tap-to-walk</dt><dd>Add for $174</dd></div><div><dt>Social Media Pack</dt><dd>Add for $79</dd></div><div><dt>Day to dusk</dt><dd>Add for $34</dd></div><div><dt>Rush delivery</dt><dd>Add for $80</dd></div><div><dt>Your own page</dt><dd><span class="y">1 month free</span></dd></div><div><dt>Custom job</dt><dd><small>Ask us</small></dd></div></dl><a class="btn" href="#flight">See Signature Flight</a></article><article class="ccard"><h3>Signature Ultimate</h3><p class="cprice">$689</p><dl><div><dt>Video style</dt><dd>Continuous flight + 3D model</dd></div><div><dt>Length</dt><dd>60-90 s</dd></div><div><dt>Ready in</dt><dd>48 hours</dd></div><div><dt>Between rooms</dt><dd>No cuts at all</dd></div><div><dt>Photo optimizer and photo reordering</dt><dd><span class="y">Included</span></dd></div><div><dt>Wide and vertical files, room callouts, music</dt><dd><span class="y">Included</span></dd></div><div><dt>Every frame checked against your photos</dt><dd><span class="y">Included</span></dd></div><div><dt>Route planned and approved before we start</dt><dd><span class="y">Included</span></dd></div><div><dt>Social clips</dt><dd><span class="y">5 clips</span></dd></div><div><dt>Listing title and description</dt><dd><span class="y">Included</span></dd></div><div><dt>Plot to Home</dt><dd><span class="y">Included</span></dd></div><div><dt>3D tap-to-walk</dt><dd><span class="y">Included</span></dd></div><div><dt>Social Media Pack</dt><dd>Add for $79</dd></div><div><dt>Day to dusk</dt><dd><span class="y">Included</span></dd></div><div><dt>Rush delivery</dt><dd>Add for $80</dd></div><div><dt>Your own page</dt><dd><span class="y">3 months free</span></dd></div><div><dt>Custom job</dt><dd><small>Ask us</small></dd></div></dl><a class="btn" href="#ultimate">See Signature Ultimate</a></article></div>
+  <div class="acts cmpacts"><a class="btn ghost" href="#slideshow">See Stay Slideshow</a><a class="btn" href="#walkthrough">See Stay Walkthrough</a><a class="btn ghost" href="#flight">See Signature Flight</a><a class="btn ghost" href="#ultimate">See Signature Ultimate</a></div>
+</div></section></main>
+<main class="view" id="v-slideshow" data-view="slideshow" data-title="Stay Slideshow" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Package 01</p><h1>Stay Slideshow</h1><p class="lead">A short, polished video made from your listing photos: arrival first, then every room in the order a guest would walk through it, each photo gently moving, joined with clean transitions.</p></div>
+    <figure class="m"><video src="media/slideshow.mp4" poster="media/t_slideshow.jpg" controls playsinline preload="none"></video><figcaption>Made from the Byron Bay house's listing photos.</figcaption></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>Stay Slideshow is the simplest way to turn the photos already on your listing into a video. We start by fixing the photos themselves: blur, crooked lines, dull light and small mess, so every frame looks like a professional shot it. Then we put them in the order a guest would actually walk through the place: arrival first, then living, kitchen, bedrooms and outdoors, with your best photo up front.</p><p>Each photo then gets one slow, gentle move, a soft push in or a slow pan, never a dizzy zoom, and the photos are joined with clean transitions. Your property name and key facts (bedrooms, sleeps, distance to the beach) appear on screen as each room arrives, over licensed music. Nothing here is AI-animated: it is your real photos, moving. It suits hosts who want a tidy video for Instagram, Stayz or their own site, fast and at a low price.</p><div class="exm"><p class="exk">Example</p><p>For the Byron Bay beach house we took its listing photos, polished each one, and set them in walking order from the pink Aloha gate at night, over the pool, through the living room and kitchen, and into the bedrooms and bathrooms. The result is the 23-second video above, in wide and vertical.</p></div></div><div><h2>Your photos, redone to a studio finish</h2><p class="xnote">Every package starts here. Drag to compare.</p><figure class="ba big" data-ba style="--x:50%"><img src="media/polish_before.jpg" alt="Before Photo optimizer" draggable="false"><img class="ba-after" src="media/polish_after.jpg" alt="After Photo optimizer" draggable="false"><span class="ba-line" aria-hidden="true"><i></i></span><span class="tagl">Before</span><span class="tagr">After</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after Photo optimizer"></figure></div><div id="slideshow-extras" class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Stay Slideshow. You never pay extra for these.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo optimizer</span><small>Blur, straightening, lighting and small mess on every photo</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo reordering</span><small>Best photo first, then the order a guest walks in</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Room callouts</span><small>Bedrooms, sleeps and distances on screen</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Wide and vertical versions</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Licensed music</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>AI label and your photos back</span><small>So anyone can compare</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>One round of changes</span></span><span class="pp">Included</span></div></div><h2 class="h2b">Add extras <span class="cnt">package prices</span></h2><p class="xnote">Tick any to add them to your order.</p><div class="blist"><label class="bitem xrow" data-pk="slideshow" data-b="plot-3d"><input type="checkbox"><span class="nm"><span>Plot to Home <a class="xd" href="#plot-3d">Details</a></span><small>Your house builds itself on its own block before the video starts: bare dirt, slab, frame, roof, finished home.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="slideshow" data-b="walk-3d"><input type="checkbox"><span class="nm"><span>3D tap-to-walk <a class="xd" href="#walk-3d">Details</a></span><small>Your floor plan built in 3D with real light and furniture. Guests open a link and tap to walk room to room on their phone.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="slideshow" data-b="add-social"><input type="checkbox"><span class="nm"><span>Social Media Pack <a class="xd" href="#social-pack">Details</a></span><small>21 posts, stories or teasers for Instagram, Facebook and TikTok, with captions, cut from your video and photos.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="slideshow" data-b="add-dusk"><input type="checkbox"><span class="nm"><span>Day to dusk <a class="xd" href="#twilight">Details</a></span><small>Up to 4 outside photos turned to twilight, with a dusk sky and lights on, for a cover that stands out in search.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="slideshow" data-b="rush"><input type="checkbox"><span class="nm"><span>Rush delivery <a class="xd" href="#rush">Details</a></span><small>Videos in 24 hours instead of 48, and your order moves to the top of the list. Every frame is still checked.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="slideshow" data-b="listing-page"><input type="checkbox"><span class="nm"><span>Your own page <a class="xd" href="#listing-page">Details</a></span><small>Your own link and QR code: your video, photos, facts and booking button on one page that works on any phone.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="slideshow" data-b="custom"><input type="checkbox"><span class="nm"><span>Custom job <a class="xd" href="#custom">Details</a></span><small>Something not on this list? Tell us what you want and we'll quote it before any work starts.</small></span><span class="pp"></span></label></div><p class="ptl big" data-pt="slideshow"></p><a class="btn" href="#order" data-order="slideshow">Order Stay Slideshow</a></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><s>$149</s> <b>$129</b><small>launch price, first 10 orders · half now</small></p>
+      <dl><div><dt>Length</dt><dd>20-45 s</dd></div><div><dt>Ready in</dt><dd>48 hours</dd></div><div><dt>Formats</dt><dd>Wide + vertical</dd></div></dl>
+      <p class="ptl" data-pt="slideshow"></p>
+      <a class="btn" href="#order" data-order="slideshow">Order Stay Slideshow</a>
+      <a class="btn ghost" href="#slideshow-extras">Add extras</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#packages"><span>← Back</span><b>All packages</b></a><a class="r" href="#walkthrough"><span>Next →</span><b>Stay Walkthrough</b></a></nav>
+</main><main class="view" id="v-walkthrough" data-view="walkthrough" data-title="Stay Walkthrough" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Package 02</p><h1>Stay Walkthrough</h1><p class="lead">The camera moves through each room like a drone, one room at a time, with a soft fade into the next. Everything in Stay Slideshow, plus a new listing title and description and 3 social clips.</p></div>
+    <figure class="m"><video src="media/rooms.mp4" poster="media/t_rooms.jpg" controls playsinline preload="none"></video><figcaption>The Byron Bay house, room by room. Made from its listing photos.</figcaption></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>Stay Walkthrough feels like someone carried a camera through your place. Instead of still photos with a slow move, each room becomes its own short drone-style shot: the camera glides into the living room, across the kitchen, into each bedroom, built from your photos of that room. Between rooms there is a soft fade, so every room gets its own clean shot rather than a risky jump through a wall.</p><p>Because the movement is made by AI from your photos, we check every frame against those photos before you see it, and anything the AI gets wrong (a stretched lamp, a doubled door) is fixed or cut. You get everything in Stay Slideshow, plus a new listing title and description and 3 short social clips. It is noticeably more alive than a slideshow, without the planning a continuous flight needs.</p><div class="exm"><p class="exk">Example</p><p>For the Byron Bay beach house that meant a 27-second video: the listing's pool photo, then the living room, kitchen, then each bedroom and bathroom, labelled as it arrives. It was built only from the listing's own photos.</p></div></div><div id="walkthrough-extras" class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Stay Walkthrough. You never pay extra for these.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo optimizer</span><small>Blur, straightening, lighting and small mess on every photo</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo reordering</span><small>Best photo first, then the order a guest walks in</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Room callouts</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Every frame checked against your photos</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Wide and vertical versions</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Licensed music</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>AI label and your photos back</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>One round of changes</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>3 social clips</span><small>Short vertical cuts of your best moments</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Listing title and description</span><small>Rewritten around what guests search for</small></span><span class="pp">Included</span></div></div><h2 class="h2b">Add extras <span class="cnt">package prices</span></h2><p class="xnote">Tick any to add them to your order.</p><div class="blist"><label class="bitem xrow" data-pk="walkthrough" data-b="plot-3d"><input type="checkbox"><span class="nm"><span>Plot to Home <a class="xd" href="#plot-3d">Details</a></span><small>Your house builds itself on its own block before the video starts: bare dirt, slab, frame, roof, finished home.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="walkthrough" data-b="walk-3d"><input type="checkbox"><span class="nm"><span>3D tap-to-walk <a class="xd" href="#walk-3d">Details</a></span><small>Your floor plan built in 3D with real light and furniture. Guests open a link and tap to walk room to room on their phone.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="walkthrough" data-b="add-social"><input type="checkbox"><span class="nm"><span>Social Media Pack <a class="xd" href="#social-pack">Details</a></span><small>21 posts, stories or teasers for Instagram, Facebook and TikTok, with captions, cut from your video and photos.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="walkthrough" data-b="add-dusk"><input type="checkbox"><span class="nm"><span>Day to dusk <a class="xd" href="#twilight">Details</a></span><small>Up to 4 outside photos turned to twilight, with a dusk sky and lights on, for a cover that stands out in search.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="walkthrough" data-b="rush"><input type="checkbox"><span class="nm"><span>Rush delivery <a class="xd" href="#rush">Details</a></span><small>Videos in 24 hours instead of 48, and your order moves to the top of the list. Every frame is still checked.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="walkthrough" data-b="listing-page"><input type="checkbox"><span class="nm"><span>Your own page <a class="xd" href="#listing-page">Details</a></span><small>Your own link and QR code: your video, photos, facts and booking button on one page that works on any phone.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="walkthrough" data-b="custom"><input type="checkbox"><span class="nm"><span>Custom job <a class="xd" href="#custom">Details</a></span><small>Something not on this list? Tell us what you want and we'll quote it before any work starts.</small></span><span class="pp"></span></label></div><p class="ptl big" data-pt="walkthrough"></p><a class="btn" href="#order" data-order="walkthrough">Order Stay Walkthrough</a></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><s>$329</s> <b>$249</b><small>launch price, first 10 orders · half now</small></p>
+      <dl><div><dt>Length</dt><dd>25-45 s</dd></div><div><dt>Ready in</dt><dd>48 hours</dd></div><div><dt>Formats</dt><dd>Wide + vertical</dd></div></dl>
+      <p class="ptl" data-pt="walkthrough"></p>
+      <a class="btn" href="#order" data-order="walkthrough">Order Stay Walkthrough</a>
+      <a class="btn ghost" href="#walkthrough-extras">Add extras</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#slideshow"><span>← Previous</span><b>Stay Slideshow</b></a><a class="r" href="#flight"><span>Next →</span><b>Signature Flight</b></a></nav>
+</main><main class="view" id="v-flight" data-view="flight" data-title="Signature Flight" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Package 03</p><h1>Signature Flight</h1><p class="lead">One unbroken flight through the real doors in the real order, planned on your floor plan. This is what we made for the Byron Bay house.</p></div>
+    <figure class="m"><video poster="media/poster_flight.jpg" controls playsinline preload="none"><source src="media/demo.mp4" type="video/mp4"></video><figcaption>The full Byron Bay video, made from its listing photos and floor plan. This sample has three soft joins where the listing had no photos to fly through. Yours is planned on your floor plan with no joins, and if your photos can't cover a doorway we tell you before we start.</figcaption></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>Signature Flight is one continuous take, with no cuts at all. The camera starts outside, comes through the front door and flies through the house in the real order, through the real doorways, to the last room, the way a drone pilot would film it if they could fly indoors. Because it is one take, the layout has to be right, so we plan it on your floor plan first (no plan? we map one from your photos).</p><p>Before anything is made you get a route sheet: every move, door by door. You say go or mark changes. Then we build it room by room and check every frame against your photos. It takes longer and costs more than a walkthrough because each join between rooms has to be invisible. You also get listing words, 5 social clips and a month of your own listing page. It suits premium homes where the layout and flow are the selling point.</p><div class="exm"><p class="exk">Example</p><p>For the Byron Bay beach house the flight starts over the pool by day, comes inside through the living room and kitchen, up the stairs and through each bedroom: 79 seconds, routed on its floor plan.</p></div></div><div id="flight-extras" class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Signature Flight. You never pay extra for these.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo optimizer</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo reordering</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Room callouts</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Route planned on your floor plan</span><small>No plan? We map it from your photos</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Route sheet you approve first</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Every frame checked against your photos</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Wide and vertical versions</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Licensed music</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>AI label and your photos back</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>One round of changes</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>5 social clips</span><small>Short vertical cuts of your best moments</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Listing title and description</span><small>Rewritten around what guests search for</small></span><span class="pp">Included</span></div><label class="bitem xrow inc" data-pk="flight" data-b="listing-page"><input type="checkbox"><span class="nm"><span>Your own page <a class="xd" href="#listing-page">Details</a></span><small>Your own link and QR code: your video, photos, facts and booking button on one page that works on any phone.</small></span><span class="pp"></span></label></div><h2 class="h2b">Add extras <span class="cnt">package prices</span></h2><p class="xnote">Tick any to add them to your order.</p><div class="blist"><label class="bitem xrow" data-pk="flight" data-b="plot-3d"><input type="checkbox"><span class="nm"><span>Plot to Home <a class="xd" href="#plot-3d">Details</a></span><small>Your house builds itself on its own block before the video starts: bare dirt, slab, frame, roof, finished home.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="flight" data-b="walk-3d"><input type="checkbox"><span class="nm"><span>3D tap-to-walk <a class="xd" href="#walk-3d">Details</a></span><small>Your floor plan built in 3D with real light and furniture. Guests open a link and tap to walk room to room on their phone.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="flight" data-b="add-social"><input type="checkbox"><span class="nm"><span>Social Media Pack <a class="xd" href="#social-pack">Details</a></span><small>21 posts, stories or teasers for Instagram, Facebook and TikTok, with captions, cut from your video and photos.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="flight" data-b="add-dusk"><input type="checkbox"><span class="nm"><span>Day to dusk <a class="xd" href="#twilight">Details</a></span><small>Up to 4 outside photos turned to twilight, with a dusk sky and lights on, for a cover that stands out in search.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="flight" data-b="rush"><input type="checkbox"><span class="nm"><span>Rush delivery <a class="xd" href="#rush">Details</a></span><small>Videos in 24 hours instead of 48, and your order moves to the top of the list. Every frame is still checked.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="flight" data-b="custom"><input type="checkbox"><span class="nm"><span>Custom job <a class="xd" href="#custom">Details</a></span><small>Something not on this list? Tell us what you want and we'll quote it before any work starts.</small></span><span class="pp"></span></label></div><p class="ptl big" data-pt="flight"></p><a class="btn" href="#order" data-order="flight">Order Signature Flight</a></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><s>$549</s> <b>$449</b><small>launch price, first 10 orders · half now</small></p>
+      <dl><div><dt>Length</dt><dd>60-90 s</dd></div><div><dt>Ready in</dt><dd>48 hours</dd></div><div><dt>Formats</dt><dd>Wide + vertical</dd></div></dl>
+      <p class="ptl" data-pt="flight"></p>
+      <a class="btn" href="#order" data-order="flight">Order Signature Flight</a>
+      <a class="btn ghost" href="#flight-extras">Add extras</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#walkthrough"><span>← Previous</span><b>Stay Walkthrough</b></a><a class="r" href="#ultimate"><span>Next →</span><b>Signature Ultimate</b></a></nav>
+</main><main class="view" id="v-ultimate" data-view="ultimate" data-title="Signature Ultimate" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Package 04</p><h1>Signature Ultimate</h1><p class="lead">Our best work. The same continuous flight as Signature Flight, opened by your house building itself on its own block, plus a 3D model of the layout guests can click through room by room, and every extra included.</p></div>
+    <figure class="m"><video src="media/plotbuild.mp4" poster="media/plotbuild_poster.jpg" controls muted loop playsinline data-auto preload="metadata"></video><figcaption><b>Sample: bare block to move-in, in 30 seconds.</b> Built backwards from one real finished photo of a new-build (the shot after the white flash), then animated stage by stage. The rooms at the end are its real empty rooms, virtually staged. Sample house photos are free-licence stock; yours is made from your own photos and plan.</figcaption></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>Signature Ultimate is everything we make, in one order. You get the same continuous flight as Signature Flight, planned on your floor plan and checked frame by frame, plus Plot to Home, the 3D tap-to-walk, day-to-dusk photos, 3 months of your own page with its QR code, 5 social clips, new listing words, two rounds of changes and any size of home.</p><p>Plot to Home opens the video: your empty block from above, then the house rising on it stage by stage until it lands on your real front photo and the flight begins. The 3D tap-to-walk gives guests a link to walk your floor plan room by room on their phone. Both are new; orders before the samples go live get them as soon as they are ready, at no extra cost.</p><div class="exm"><p class="exk">Example</p><p>The video above is a sample of the plot build on a new-build house, from bare dirt to move-in in about 30 seconds. It was built backwards from one real finished photo, then animated stage by stage. The sample house uses free-licence stock photos; yours is made from your own photos and plan.</p></div></div><div id="ultimate-extras" class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Signature Ultimate. You never pay extra for these.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo optimizer</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo reordering</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Room callouts</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Route planned on your floor plan</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Route sheet you approve first</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Every frame checked against your photos</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Wide and vertical versions</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Licensed music</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>AI label and your photos back</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>5 social clips</span><small>Short vertical cuts of your best moments</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Listing title and description</span><small>Rewritten around what guests search for</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Two rounds of changes</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Any size of home</span></span><span class="pp">Included</span></div><label class="bitem xrow inc" data-pk="ultimate" data-b="plot-3d"><input type="checkbox"><span class="nm"><span>Plot to Home <a class="xd" href="#plot-3d">Details</a></span><small>Your house builds itself on its own block before the video starts: bare dirt, slab, frame, roof, finished home.</small></span><span class="pp"></span></label><label class="bitem xrow inc" data-pk="ultimate" data-b="walk-3d"><input type="checkbox"><span class="nm"><span>3D tap-to-walk <a class="xd" href="#walk-3d">Details</a></span><small>Your floor plan built in 3D with real light and furniture. Guests open a link and tap to walk room to room on their phone.</small></span><span class="pp"></span></label><label class="bitem xrow inc" data-pk="ultimate" data-b="add-dusk"><input type="checkbox"><span class="nm"><span>Day to dusk <a class="xd" href="#twilight">Details</a></span><small>Up to 4 outside photos turned to twilight, with a dusk sky and lights on, for a cover that stands out in search.</small></span><span class="pp"></span></label><label class="bitem xrow inc" data-pk="ultimate" data-b="listing-page"><input type="checkbox"><span class="nm"><span>Your own page <a class="xd" href="#listing-page">Details</a></span><small>Your own link and QR code: your video, photos, facts and booking button on one page that works on any phone.</small></span><span class="pp"></span></label></div><h2 class="h2b">Add extras <span class="cnt">package prices</span></h2><p class="xnote">Tick any to add them to your order.</p><div class="blist"><label class="bitem xrow" data-pk="ultimate" data-b="add-social"><input type="checkbox"><span class="nm"><span>Social Media Pack <a class="xd" href="#social-pack">Details</a></span><small>21 posts, stories or teasers for Instagram, Facebook and TikTok, with captions, cut from your video and photos.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="ultimate" data-b="rush"><input type="checkbox"><span class="nm"><span>Rush delivery <a class="xd" href="#rush">Details</a></span><small>Videos in 24 hours instead of 48, and your order moves to the top of the list. Every frame is still checked.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="ultimate" data-b="custom"><input type="checkbox"><span class="nm"><span>Custom job <a class="xd" href="#custom">Details</a></span><small>Something not on this list? Tell us what you want and we'll quote it before any work starts.</small></span><span class="pp"></span></label></div><p class="ptl big" data-pt="ultimate"></p><a class="btn" href="#order" data-order="ultimate">Order Signature Ultimate</a></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><s>$789</s> <b>$689</b><small>launch price, first 10 orders · half now</small></p>
+      <dl><div><dt>Length</dt><dd>60-90 s</dd></div><div><dt>Ready in</dt><dd>48 hours</dd></div><div><dt>Formats</dt><dd>Wide + vertical</dd></div></dl>
+      <p class="ptl" data-pt="ultimate"></p>
+      <a class="btn" href="#order" data-order="ultimate">Order Signature Ultimate</a>
+      <a class="btn ghost" href="#ultimate-extras">Add extras</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#flight"><span>← Previous</span><b>Signature Flight</b></a><a class="r" href="#social-pack"><span>Next →</span><b>Social Media Pack</b></a></nav>
+</main><main class="view" id="v-social-pack" data-view="social-pack" data-title="Social Media Pack" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Photos only</p><h1>Social Media Pack</h1><p class="lead">21 pieces made from the listing photos you already have, for up to 3 platforms: Instagram, Facebook and TikTok. Each piece can be a post, a story or a teaser, and you use them however you want. Every piece comes with its own caption.</p></div>
+    <figure class="m"><img src="media/posts.jpg" alt="Six square posts made from the Byron Bay listing photos" loading="lazy"><figcaption>Made from the Byron Bay house's own listing photos.</figcaption></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>The Social Media Pack gives you a month or more of posts without filming anything. From the listing photos you already have we make 21 finished pieces for up to three platforms: Instagram, Facebook and TikTok. Each piece is your choice of a feed post (a single photo or a swipeable carousel), a story, or a short moving-photo teaser for Reels and TikTok.</p><p>Split them however you like: all 21 on Instagram, or 7 per platform, the same piece on each or a different one. Every piece comes with its own caption and hashtags, written around what guests search for, so you can post straight from your phone. No video package is needed, which makes it the cheapest way to keep a listing visible between bookings.</p><div class="exm"><p class="exk">Example</p><p>For the Byron Bay beach house the pack includes square posts of the pool, deck and kitchen, a carousel walking through the bedrooms, stories with the Aloha sign at night, and a teaser of the living room moving gently. Six of the posts are shown above.</p></div></div><div id="social-pack-extras" class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Social Media Pack. You never pay extra for these.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo optimizer</span><small>Every photo brightened, straightened and colour-matched</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Captions and hashtags</span><small>One for every piece</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Every size you need</span><small>Square, portrait and story</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>One round of changes</span></span><span class="pp">Included</span></div></div><h2 class="h2b">Add extras <span class="cnt">package prices</span></h2><p class="xnote">Tick any to add them to your order.</p><div class="blist"><label class="bitem xrow" data-pk="social-pack" data-b="rush"><input type="checkbox"><span class="nm"><span>Rush delivery <a class="xd" href="#rush">Details</a></span><small>Videos in 24 hours instead of 48, and your order moves to the top of the list. Every frame is still checked.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="social-pack" data-b="listing-page"><input type="checkbox"><span class="nm"><span>Your own page <a class="xd" href="#listing-page">Details</a></span><small>Your own link and QR code: your video, photos, facts and booking button on one page that works on any phone.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="social-pack" data-b="custom"><input type="checkbox"><span class="nm"><span>Custom job <a class="xd" href="#custom">Details</a></span><small>Something not on this list? Tell us what you want and we'll quote it before any work starts.</small></span><span class="pp"></span></label></div><p class="ptl big" data-pt="social-pack"></p><a class="btn" href="#order" data-order="social-pack">Order Social Media Pack</a></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><b>$114</b><small>per property</small></p>
+      <dl><div><dt>Pieces</dt><dd>21</dd></div><div><dt>Ready in</dt><dd>12 hours</dd></div><div><dt>Platforms</dt><dd>Up to 3</dd></div></dl>
+      <p class="ptl" data-pt="social-pack"></p>
+      <a class="btn" href="#order" data-order="social-pack">Order Social Media Pack</a>
+      <a class="btn ghost" href="#social-pack-extras">Add extras</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#ultimate"><span>← Previous</span><b>Signature Ultimate</b></a><a class="r" href="#photo-optimizer"><span>Next →</span><b>Photo editing</b></a></nav>
+</main><main class="view" id="v-photo-optimizer" data-view="photo-optimizer" data-title="Photo editing" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Photos only</p><h1>Photo editing</h1><p class="lead">The same photo work that starts every one of our videos, on its own. Each photo is sharpened, straightened, re-lit and cleaned of small mess, then sent back ready to upload.</p></div>
+    <figure class="ba" data-ba style="--x:50%">
+  <img src="media/polish_before.jpg" alt="Before: a dim phone photo of the living room" draggable="false">
+  <img class="ba-after" src="media/polish_after.jpg" alt="After Photo optimizer: the same room, brighter, true colours" draggable="false">
+  <span class="ba-line" aria-hidden="true"><i></i></span><span class="tagl">Before</span><span class="tagr">After</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+</figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>Photo editing fixes the listing photos you already have, so every one looks like a professional took it. Blur is sharpened, crooked walls and doorways are straightened, dark or yellow rooms are re-lit to true colour, and small mess like cords, bins and clutter on benches is cleaned up. Every photo is matched so the set looks like one shoot.</p><p>Empty rooms can be furnished too, at $19 a room, styled to suit your area and marked as staged so guests know what is real. Nothing is added that is not really there: no new views, pools or plants. It is the same photo work that starts every one of our videos, sold on its own when you only need the photos.</p><div class="exm"><p class="exk">Example</p><p>For the Byron Bay beach house the living room was dim and slightly crooked. Drag the slider above to see the same photo before and after: straightened, brighter, true colour, nothing invented.</p></div></div><div id="photo-optimizer-extras" class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Photo editing. You never pay extra for these.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo reordering</span><small>Best photo first, then the order a guest walks in</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>One round of changes</span></span><span class="pp">Included</span></div></div><h2 class="h2b">Add extras <span class="cnt">package prices</span></h2><p class="xnote">Tick any to add them to your order.</p><div class="blist"><label class="bitem xrow" data-pk="photo-optimizer" data-b="rush"><input type="checkbox"><span class="nm"><span>Rush delivery <a class="xd" href="#rush">Details</a></span><small>Videos in 24 hours instead of 48, and your order moves to the top of the list. Every frame is still checked.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="photo-optimizer" data-b="listing-page"><input type="checkbox"><span class="nm"><span>Your own page <a class="xd" href="#listing-page">Details</a></span><small>Your own link and QR code: your video, photos, facts and booking button on one page that works on any phone.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="photo-optimizer" data-b="custom"><input type="checkbox"><span class="nm"><span>Custom job <a class="xd" href="#custom">Details</a></span><small>Something not on this list? Tell us what you want and we'll quote it before any work starts.</small></span><span class="pp"></span></label></div><p class="ptl big" data-pt="photo-optimizer"></p><a class="btn" href="#order" data-order="photo-optimizer">Order Photo editing</a></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><b>$30</b><small>per listing, up to 30 photos</small></p>
+      <dl><div><dt>Photos</dt><dd>Up to 30</dd></div><div><dt>Ready in</dt><dd>4 hours</dd></div><div><dt>Or</dt><dd>$3 a photo</dd></div></dl>
+      <p class="ptl" data-pt="photo-optimizer"></p>
+      <a class="btn" href="#order" data-order="photo-optimizer">Order Photo editing</a>
+      <a class="btn ghost" href="#photo-optimizer-extras">Add extras</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#social-pack"><span>← Previous</span><b>Social Media Pack</b></a><a class="r" href="#twilight"><span>Next →</span><b>Day to dusk</b></a></nav>
+</main><main class="view" id="v-twilight" data-view="twilight" data-title="Day to dusk" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Photos only</p><h1>Day to dusk</h1><p class="lead">Evening shots get the click in search, but nobody wants to shoot at dusk. Pick photos or video. Photos: up to four of your outside shots turned to twilight, with a dusk sky and warm light in the windows, for a cover that stands out. Video: one shot of your house slowly going from day to dusk as the lights come on, for the top of your listing page and your socials.</p></div>
+    <figure class="m"><video src="media/dusk.mp4" poster="media/dusk_poster.jpg" controls muted loop playsinline data-auto preload="metadata"></video><figcaption><b>Sample: day to dusk in one shot.</b> The same photo by day, then turned to twilight. Only the sky and the lights change. (Sample photo: free-licence stock.)</figcaption></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>Day to dusk turns your daytime outside shots into evening ones, because twilight covers get the click in search and nobody wants to shoot at dusk. The sky becomes a dusk sky, the windows glow warm, and the garden, path and pool lights come on, but only the lights you really have.</p><p>Choose photos or video. Photos: up to four outside shots turned to dusk ($49), ready to use as your cover. Video: one 10-second shot of your house going from day to dusk as the lights come on ($79), for the top of your page and your socials. Every edited photo is labelled as edited.</p><div class="exm"><p class="exk">Example</p><p>The sample above is one daytime photo of a new-build, turned to dusk in a single slow shot. Same house, same garden, same trees; only the sky and the lights change. (Sample photo: free-licence stock.)</p></div></div><div id="twilight-extras" class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Day to dusk. You never pay extra for these.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photo optimizer</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Sized for every platform</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>One round of changes</span></span><span class="pp">Included</span></div></div><h2 class="h2b">Add extras <span class="cnt">package prices</span></h2><p class="xnote">Tick any to add them to your order.</p><div class="blist"><label class="bitem xrow" data-pk="twilight" data-b="rush"><input type="checkbox"><span class="nm"><span>Rush delivery <a class="xd" href="#rush">Details</a></span><small>Videos in 24 hours instead of 48, and your order moves to the top of the list. Every frame is still checked.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="twilight" data-b="listing-page"><input type="checkbox"><span class="nm"><span>Your own page <a class="xd" href="#listing-page">Details</a></span><small>Your own link and QR code: your video, photos, facts and booking button on one page that works on any phone.</small></span><span class="pp"></span></label><label class="bitem xrow" data-pk="twilight" data-b="custom"><input type="checkbox"><span class="nm"><span>Custom job <a class="xd" href="#custom">Details</a></span><small>Something not on this list? Tell us what you want and we'll quote it before any work starts.</small></span><span class="pp"></span></label></div><p class="ptl big" data-pt="twilight"></p><a class="btn" href="#order" data-order="twilight">Order Day to dusk</a></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><b>$49</b><small>4 photos, or $79 as a video</small></p>
+      <dl><div><dt>Photos</dt><dd>Up to 4 · $49 · 3 hours</dd></div><div><dt>Video</dt><dd>10 s · $79 · 6 hours</dd></div><div><dt>Rush</dt><dd>Top of the list</dd></div></dl>
+      <p class="ptl" data-pt="twilight"></p>
+      <a class="btn" href="#order" data-order="twilight">Order Day to dusk</a>
+      <a class="btn ghost" href="#twilight-extras">Add extras</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#photo-optimizer"><span>← Previous</span><b>Photo editing</b></a><a class="r" href="#plot-3d"><span>Next →</span><b>Plot to Home</b></a></nav>
+</main><main class="view" id="v-plot-3d" data-view="plot-3d" data-title="Plot to Home" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Extra</p><h1>Plot to Home</h1><p class="lead">Your house builds itself on its own block as a time-lapse video: bare dirt and a glowing plan, then slab, frame, roof and cladding, ending on your real finished photo. Made for builders selling off the plan, and for new builds showing guests what went into them.</p></div>
+    <figure class="m"><video src="media/plotbuild.mp4" poster="media/plotbuild_poster.jpg" controls muted loop playsinline data-auto preload="metadata"></video><figcaption><b>Sample: bare block to move-in, in 30 seconds.</b> Built backwards from one real finished photo of a new-build (the shot after the white flash), then animated stage by stage. The rooms at the end are its real empty rooms, virtually staged. Sample house photos are free-licence stock; yours is made from your own photos and plan.</figcaption></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>Plot to Home is a time-lapse video of your house building itself on its own block. It opens on bare dirt and a glowing floor plan, then the slab, the timber frame, the walls and roof, the cladding, and lands on your real finished front photo. It is made for builders selling off the plan, and for new builds that want guests to see what went into them.</p><p>We build it backwards from one good photo of the finished house, so every stage keeps the same camera angle, trees and neighbours, and each stage is checked against your photo before the next. Add your floor plan and the frame goes up where your walls really are. You get it wide and vertical, with captions for each stage.</p><div class="exm"><p class="exk">Example</p><p>The sample above is a new-build from free-licence stock: bare block to move-in in about 30 seconds, made from one real finished photo, then animated stage by stage.</p></div></div><div class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Plot to Home.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>A 20-30 second build video</span><small>Bare block to finished house, stage by stage</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Ends on your real front photo</span><small>So guests see the true finished home</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Wide 16:9 and vertical 9:16</span><small>For your site, Reels and TikTok</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Captions for each stage</span><small>Optional, in your fonts or ours</small></span><span class="pp">Included</span></div></div></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><b>$279</b><small>per property</small></p>
+      <p class="wp"><b>Included</b> in Signature Ultimate · $195 with Slideshow or Walkthrough or Signature Flight</p>
+      <dl><div><dt>Video</dt><dd>20-30 s</dd></div><div><dt>Ready in</dt><dd>48 hours</dd></div><div><dt>Formats</dt><dd>Wide + vertical</dd></div></dl>
+      <button class="btn add" type="button" data-add="plot-3d" aria-pressed="false"><span class="plus">+</span> <span class="lbl">Add to my order</span></button><a class="btn ghost" href="#order" data-order="plot-3d">Order on its own</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#twilight"><span>← Previous</span><b>Day to dusk</b></a><a class="r" href="#walk-3d"><span>Next →</span><b>3D tap-to-walk</b></a></nav>
+</main><main class="view" id="v-walk-3d" data-view="walk-3d" data-title="3D tap-to-walk" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Extra</p><h1>3D tap-to-walk</h1><p class="lead">Buyers and guests cannot picture a drawing. We trace your floor plan to scale, build the house in 3D with real sunlight and furniture in a style to suit it, and give you one link. On a phone it opens inside the house: drag to look around, tap a doorway to walk to the next room, with a small plan in the corner showing where you are. For builders selling off the plan, and for hosts who want guests to know exactly who sleeps where.</p></div>
+    <figure class="m"><img src="media/walk3d_thumb.jpg" alt="Our sample floor plan for the 3D tap-to-walk" loading="lazy"><figcaption><b>Sample: The Banksia, a 4-bedroom plan of our own.</b> The walkable sample link goes live here this week.</figcaption></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>3D tap-to-walk turns your floor plan into a house guests can walk through on their phone. We trace the plan to scale, build every wall, door and window where the plan has them, and furnish and light it in a style to suit your home (not your own furniture), so it looks like a finished home rather than a drawing.</p><p>You get one link. It opens inside the house: drag to look around, tap a doorway to walk to the next room, with a small plan in the corner showing where you are and a counter of the rooms explored. There is also a roof-off overview of the whole house. It suits builders selling off the plan, and hosts who want guests to know exactly who sleeps where.</p><div class="exm"><p class="exk">Example</p><p>Our sample is The Banksia, a four-bedroom single-storey plan of our own with an open great room, a covered patio and a pool. The walkable link goes live here as soon as its final renders are checked.</p></div></div><div class="extras"><h2>Included</h2><p class="xnote">Everything that comes with 3D tap-to-walk.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>A to-scale 3D build of your plan</span><small>Walls, doors and windows where your plan has them</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Real light and furniture</span><small>Styled to suit the home</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Tap-to-walk link</span><small>Drag to look, tap a doorway to move, a plan showing where you are</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>A 3D overview of the whole house</span><small>Roof off, from above</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Hosting for 12 months</span></span><span class="pp">Included</span></div></div></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><b>$249</b><small>per property</small></p>
+      <p class="wp"><b>Included</b> in Signature Ultimate · $174 with Slideshow or Walkthrough or Signature Flight</p>
+      <dl><div><dt>Rooms</dt><dd>Up to 8</dd></div><div><dt>Ready in</dt><dd>48 hours</dd></div><div><dt>Works on</dt><dd>Any phone</dd></div></dl>
+      <button class="btn add" type="button" data-add="walk-3d" aria-pressed="false"><span class="plus">+</span> <span class="lbl">Add to my order</span></button><a class="btn ghost" href="#order" data-order="walk-3d">Order on its own</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#plot-3d"><span>← Previous</span><b>Plot to Home</b></a><a class="r" href="#rush"><span>Next →</span><b>Rush delivery</b></a></nav>
+</main><main class="view" id="v-rush" data-view="rush" data-title="Rush delivery" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Extra</p><h1>Rush delivery</h1><p class="lead">Videos are ready within 48 hours. Rush makes it 24, and moves your order to the top of the list, ahead of everything except rush orders placed before yours. Photo jobs are already quick (3 to 12 hours); Rush puts them first in line.</p></div>
+    <figure class="m"><div class="copy"><p class="k">Videos</p><p class="n">Ready within <b>48 hours</b></p><p class="k">With Rush</p><p class="n">Ready within <b>24 hours</b></p><p class="k">Photos and posts</p><p class="n"><b>3 to 12 hours</b>; Rush puts them first</p></div><figcaption>Counted from your deposit and your details reaching us, between 8 am and 8 pm.</figcaption></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>Videos are ready within 48 hours. Rush makes it 24. Your order moves to the top of the list, ahead of everything except rush orders placed before yours, and we start the moment your deposit and your details reach us.</p><p>Nothing is skipped to go faster: every frame is still checked against your photos. Rush is $80 per order and is added on a package page.</p><div class="exm"><p class="exk">Example</p><p>Order a Stay Walkthrough with Rush on Monday morning, send your details, and it is in your inbox by Tuesday morning.</p></div></div><div class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Rush delivery.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Videos in 24 hours</span><small>Instead of 48, counted from your deposit and details</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Top of the list</span><small>Only earlier rush orders stay ahead of you</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>The same frame-by-frame check</span><small>Nothing is skipped to go faster</small></span><span class="pp">Included</span></div></div></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><b>$80</b><small>per order</small></p>
+      <p class="wp"><b>$80</b> with any package</p>
+      <dl><div><dt>Videos</dt><dd>24 hours</dd></div><div><dt>Queue</dt><dd>Top of the list</dd></div><div><dt>Needs</dt><dd>A package</dd></div></dl>
+      <p class="small" style="margin:0 0 4px">Added to a package. Pick one, then tick it under Add extras.</p><a class="btn" href="#packages">Choose a package</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#walk-3d"><span>← Previous</span><b>3D tap-to-walk</b></a><a class="r" href="#listing-page"><span>Next →</span><b>Your own page</b></a></nav>
+</main><main class="view" id="v-listing-page" data-view="listing-page" data-title="Your own page" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Extra</p><h1>Your own page</h1><p class="lead">One link and one QR code for everything about your place: your video at the top, then photos, rooms, distances, house rules and a booking button. Put the link in your Instagram bio and messages, and the QR code in your welcome book or on the fridge. We host it and keep it up to date.</p></div>
+    <figure class="m"><img src="media/t_page.jpg" alt="A frame from the Byron Bay video" loading="lazy"><figcaption>Your video plays at the top, like the top of our <a href="#top">home page</a>. Rooms, facts and your booking button sit underneath.</figcaption></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>Your own page is one link and one QR code with everything about your place. Your video plays at the top, then your photos, rooms and beds, distances to the beach and shops, house rules and a booking button that goes to Airbnb, Stayz, Booking.com or your own site.</p><p>Put the link in your Instagram bio and guest messages, and print the QR code for your welcome book, the fridge or a sign out front. We host it and update it when anything changes. It is $15 a month on its own or $10 with a package, Signature Flight includes the first month and Signature Ultimate the first three. No contract.</p><div class="exm"><p class="exk">Example</p><p>For the Byron Bay house the page opens on its video, then the pool, the four bedrooms and a booking button, with a QR code on the welcome book.</p></div></div><div class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Your own page.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Your own link</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>A QR code</span><small>For your welcome book, fridge or a sign out front</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Your video at the top</span><small>Plays on its own, on any phone</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Photos, rooms, beds, distances and house rules</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>A booking button</span><small>To Airbnb, Stayz or your own site</small></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>Hosting and updates</span></span><span class="pp">Included</span></div></div></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><b>$15</b><small>a month</small></p>
+      <p class="wp"><b>1 month free</b> in Signature Flight · <b>3 months free</b> in Signature Ultimate · $10/mo with Slideshow or Walkthrough or Social Media Pack or Photo editing or Day to dusk</p>
+      <dl><div><dt>Live in</dt><dd>6 hours</dd></div><div><dt>Includes</dt><dd>Link + QR code</dd></div><div><dt>Contract</dt><dd>None</dd></div></dl>
+      <button class="btn add" type="button" data-add="listing-page" aria-pressed="false"><span class="plus">+</span> <span class="lbl">Add to my order</span></button><a class="btn ghost" href="#order" data-order="listing-page">Order on its own</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#rush"><span>← Previous</span><b>Rush delivery</b></a><a class="r" href="#custom"><span>Next →</span><b>Custom job</b></a></nav>
+</main><main class="view" id="v-custom" data-view="custom" data-title="Custom job" hidden>
+<div class="dhero"><div class="in">
+  <a class="back" href="#packages">← Back</a>
+  <div class="dtop pkg">
+    <div><p class="eyebrow">Quote</p><h1>Custom job</h1><p class="lead">Want something we don't list? A longer cut, a drone-style video of the street, a reel for a launch, a version with your logo, a set of videos for several homes. Tell us what you want and we'll send you a price before anything starts. No obligation.</p></div>
+    <figure class="m"><div class="copy"><p class="k">You tell us</p><p class="n">What you want made, and where it will be used</p><p class="k">We reply within a day</p><p class="n">With a price and a delivery date</p><p class="k">You say go</p><p class="n">Nothing is charged before that</p></div></figure>
+  </div>
+</div></div>
+<div class="in dbody">
+  <div class="dmain">
+    <div class="about"><h2>What it is</h2><p>Custom job is for anything we do not list. A longer cut, a version with your logo, a reel for a launch, a set of videos for several homes, a builder's whole range of plans. Tell us what you want, where it will be used and when you need it.</p><p>We reply within a few hours with a fixed price and a delivery time. Nothing starts and nothing is charged until you say go. Then it works like every other order: an invoice, payment by PayID or bank transfer, and the same frame-by-frame checks.</p></div><div class="extras"><h2>Included</h2><p class="xnote">Everything that comes with Custom job.</p><div class="blist"><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>A price before any work</span></span><span class="pp">Included</span></div><div class="srow"><span class="ck" aria-hidden="true">✓</span><span class="nm"><span>The same checks as every package</span><small>Every frame against your photos</small></span><span class="pp">Included</span></div></div></div>
+  </div>
+  <aside class="side"><div class="pbox"><p class="price"><b>Quote</b><small>we quote it for you</small></p>
+      <p class="wp"><b>Quoted for your job</b> · tell us what you want</p>
+      <dl><div><dt>Price</dt><dd>Quoted</dd></div><div><dt>Reply</dt><dd>Within a few hours</dd></div></dl>
+      <a class="btn" href="#order" data-order="custom">Ask for a quote</a>
+      <p class="small">Questions? <a href="#faq">Read what hosts ask</a>.</p></div></aside>
+</div>
+<nav class="pnav in" aria-label="More services"><a href="#listing-page"><span>← Previous</span><b>Your own page</b></a><a class="r" href="#order"><span>Next →</span><b>Order</b></a></nav>
+</main>
+<main class="view" id="v-order" data-view="order" data-title="Order" hidden>
+<div class="dhero ohero"><div class="in"><a class="back" href="#packages">← Back</a><p class="eyebrow">Order</p><h1>Order in three steps.</h1>
+<p class="lead">Pay half now to book your spot. Send us your photo choices, see a preview, then pay the rest.</p>
+<ol class="osteps" aria-label="Order steps"><li data-s="1">Package</li><li data-s="2">Your details</li><li data-s="3">Review and pay</li></ol></div></div>
+<div class="in oform">
+<form id="of" novalidate>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <section class="ostep" data-step="1" aria-labelledby="os1h">
+    <h2 id="os1h" tabindex="-1">1. Choose your package</h2>
+    <div class="opk" role="radiogroup" aria-label="Package"></div>
+    <div class="ovar" hidden><h3>Photos or video?</h3><div class="ovar-in" role="radiogroup" aria-label="Day to dusk option"></div></div>
+    <div class="oex" hidden><h3>Extras <span class="cnt">package prices</span></h3><div class="blist oex-in"></div></div>
+    <label class="t ocount">Number of properties<input id="o-count" name="count" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
+    <p class="ohint">Pick a package to see its extras.</p>
+    <p class="err" data-for="pkg" hidden>Pick a package, or Custom job if you're not sure.</p>
+  </section>
+  <section class="ostep" data-step="2" aria-labelledby="os2h" hidden>
+    <h2 id="os2h" tabindex="-1">2. Your details</h2>
+    <div class="f">
+      <label class="t">Your name<input id="o-name" name="name" autocomplete="name" required><span class="err" hidden>Please add your name.</span></label>
+      <label class="t">Email<input id="o-email" name="email" type="email" inputmode="email" autocomplete="email" required><span class="err" hidden>Please add an email we can reply to.</span></label>
+      <label class="t">Mobile<input id="o-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="04xx xxx xxx" required><span class="err" hidden>Please add a mobile number.</span></label>
+      <label class="t">Needed by <span class="opt">(optional)</span><input id="o-when" name="when" type="date"></label>
+      <label class="t w">Listing link<input id="o-link" name="link" type="url" inputmode="url" placeholder="https://www.airbnb.com.au/rooms/..." required><span class="hint">Airbnb, Stayz, Booking.com or your own site. We take the photos from it.</span><span class="err" hidden>Please paste the link to your listing (starting with https://).</span></label>
+      <label class="t w">Notes <span class="opt">(optional)</span><textarea id="o-notes" name="notes" rows="3" placeholder="Anything we should know. You choose photos and changes after paying."></textarea></label>
+    </div>
+  </section>
+  <section class="ostep" data-step="3" aria-labelledby="os3h" hidden>
+    <h2 id="os3h" tabindex="-1">3. Review and pay</h2>
+    <div class="orev"></div>
+    <label class="chk"><input id="o-rights" type="checkbox" required> <span>I can use these photos to market this property (I own them, paid for them, or have the photographer's OK), and I agree to the <a href="#terms">Terms</a>.</span></label>
+    <p class="err" data-for="rights" hidden>Please tick the box to confirm.</p>
+    <div class="opay"></div>
+    <p class="trust-line"><b>WalkThroughStudios</b> · Declan Jones, sole trader · ABN 40 198 415 088 · Northern Rivers NSW<br>If we can't make what you ordered, your deposit is refunded in full. <a href="#terms">Terms</a> · <a href="mailto:walkthroughstudios@outlook.com">walkthroughstudios@outlook.com</a> · <a href="tel:+61400167327">0400 167 327</a></p>
+    <div class="ofail" hidden role="alert"><h3>That didn't send.</h3><p>Your order is safe: tap below to email it to us instead, or copy it and text it to <a href="tel:+61400167327">0400 167 327</a>.</p>
+      <textarea class="otext" readonly rows="8"></textarea>
+      <div class="acts"><a class="btn omail" href="mailto:walkthroughstudios@outlook.com">Email it to us</a><button class="btn ghost ocopy" type="button">Copy order</button></div></div>
+  </section>
+</form>
+<aside class="obar" aria-live="polite"><div class="obar-in"><div class="obar-t"><span class="obar-n">Nothing chosen</span><b class="obar-tot">$0</b><small class="obar-dep"></small></div>
+  <div class="obar-b"><button class="btn ghost oback" type="button" hidden>Back</button><button class="btn onext" type="button">Next</button></div></div></aside>
+</div>
+</main><main class="view" id="v-thanks" data-view="thanks" data-title="Order received" hidden>
+<div class="dhero ohero"><div class="in"><p class="eyebrow">Order received</p><h1 tabindex="-1">Thanks, it's with us.</h1>
+<p class="lead tk-lead"></p></div></div>
+<div class="in tk">
+  <div class="tk-main">
+    <h2>What happens next</h2>
+    <ol class="tk-steps">
+      <li><b>Your deposit</b><span class="tk-pay"></span></li>
+      <li><b>Choose your photos</b><span>Open your details page and tell us which photos to use, what to fix and what to show on screen. We also email you this link.</span><a class="btn tk-dlink" href="#details">Open my details page</a></li>
+      <li><b>We make it</b><span>Videos are ready within 48 hours of your deposit and your details reaching us (24 with Rush); photo jobs within 3 to 12 hours. For Signature packages we send the route for your OK first.</span></li>
+      <li><b>Preview, then the rest</b><span>We send a watermarked preview. Pay the other half, and we send the clean files, wide and vertical.</span></li>
+    </ol>
+    <p class="small">Questions? Email <a href="mailto:walkthroughstudios@outlook.com">walkthroughstudios@outlook.com</a> or call or text <a href="tel:+61400167327">0400 167 327</a>. Quote your order number.</p>
+  </div>
+  <aside class="sum tk-sum"><p class="eyebrow">Your order</p><h3 class="tk-id"></h3><ul class="tk-lines"></ul><div class="tot"><span>Total</span><b class="tk-tot"></b></div><p class="tk-split"></p>
+    <div class="acts"><button class="btn ghost tk-copy" type="button">Copy order</button><a class="btn ghost tk-mail" href="#">Email me a copy</a></div></aside>
+</div>
+</main><main class="view" id="v-details" data-view="details" data-title="Your details" hidden>
+<div class="dhero ohero"><div class="in"><p class="eyebrow">After your deposit</p><h1 tabindex="-1">Tell us how you want it.</h1>
+<p class="lead">Pick the photos, the order and anything to fix. Number your photos the way they appear on your listing (the first photo is 1). Not sure? Leave a box empty and we'll choose.</p></div></div>
+<div class="in oform">
+<form id="df" novalidate>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="f">
+    <label class="t">Order number<input id="d-order" name="order" placeholder="WTS-..." required><span class="err" hidden>Please add the order number from your email.</span></label>
+    <label class="t">Package<select id="d-pkg" name="package"></select></label>
+    <label class="t">Your name<input id="d-name" name="name" autocomplete="name" required><span class="err" hidden>Please add your name.</span></label>
+    <label class="t">Email<input id="d-email" name="email" type="email" inputmode="email" autocomplete="email" required><span class="err" hidden>Please add your email.</span></label>
+  </div>
+  <h2>Your photos</h2>
+  <div class="f">
+    <label class="t w">Where are the photos?<select id="d-src" name="photo_source"><option>Use the photos on my listing</option><option>I'll share a Dropbox / Google Drive link</option><option>Both</option></select></label>
+    <label class="t w d-share" hidden>Share link<input id="d-share" name="share_link" type="url" inputmode="url" placeholder="https://..."><span class="hint">Set it to "anyone with the link can view".</span></label>
+    <label class="t">Cover photo (number)<input id="d-cover" name="cover_photo" inputmode="numeric" placeholder="e.g. 1"></label>
+    <label class="t">Photos to leave out <span class="opt">(optional)</span><input id="d-skip" name="leave_out" placeholder="e.g. 14, 22"></label>
+  </div>
+  <h3>Rooms, in the order a guest walks through</h3>
+  <p class="xnote">One line per room: which photos show it, and anything to fix (mess, cords, dull light, an empty room to furnish).</p>
+  <div class="drooms"><div class="drow"><input aria-label="Room" value="Arrival / outside" placeholder="Room"><input aria-label="Photo numbers" placeholder="Photo numbers, e.g. 3, 4" inputmode="text"><input aria-label="Changes" placeholder="Changes, e.g. remove the bins"></div><div class="drow"><input aria-label="Room" value="Living room" placeholder="Room"><input aria-label="Photo numbers" placeholder="Photo numbers, e.g. 3, 4" inputmode="text"><input aria-label="Changes" placeholder="Changes, e.g. remove the bins"></div><div class="drow"><input aria-label="Room" value="Kitchen" placeholder="Room"><input aria-label="Photo numbers" placeholder="Photo numbers, e.g. 3, 4" inputmode="text"><input aria-label="Changes" placeholder="Changes, e.g. remove the bins"></div><div class="drow"><input aria-label="Room" value="Main bedroom" placeholder="Room"><input aria-label="Photo numbers" placeholder="Photo numbers, e.g. 3, 4" inputmode="text"><input aria-label="Changes" placeholder="Changes, e.g. remove the bins"></div></div>
+  <button class="btn ghost dadd" type="button">+ Add a room</button>
+  <div class="d-sig" hidden><h3>Your flight route</h3>
+    <div class="f"><label class="t w">Route, door by door<textarea id="d-route" name="route" rows="3" placeholder="Street, front door, living, kitchen, stairs, main bedroom last."></textarea></label>
+    <label class="t w">Floor plan link <span class="opt">(optional)</span><input id="d-plan" name="floor_plan" type="url" inputmode="url" placeholder="https://... (a photo of the plan is fine)"></label></div></div>
+  <h2>On screen</h2>
+  <div class="f">
+    <label class="t">Property name<input id="d-pname" name="property_name"></label>
+    <label class="t">Bedrooms · sleeps<input id="d-beds" name="beds_sleeps" placeholder="e.g. 4 bedrooms · sleeps 8"></label>
+    <label class="t">Distances<input id="d-dist" name="distances" placeholder="e.g. 3 min walk to the beach"></label>
+    <label class="t">Music feel<select id="d-music" name="music"><option>Calm and warm</option><option>Upbeat</option><option>Tropical</option><option>Luxury</option><option>No music</option></select></label>
+    <label class="t w">Anything else <span class="opt">(optional)</span><textarea id="d-notes" name="notes" rows="3"></textarea></label>
+  </div>
+  <button class="btn dsend" type="submit">Send my details</button>
+  <div class="dok" hidden role="status"><h3 tabindex="-1">Got it. We're starting.</h3><p>Your order is ready within 48 hours of this and your deposit (24 with Rush; photo jobs sooner). We'll email a watermarked preview to the address above.</p></div>
+  <div class="ofail dfail" hidden role="alert"><h3>That didn't send.</h3><p>Nothing is lost: email it to us instead.</p>
+    <textarea class="otext" readonly rows="8"></textarea>
+    <div class="acts"><a class="btn omail" href="mailto:walkthroughstudios@outlook.com">Email it to us</a><button class="btn ghost ocopy" type="button">Copy</button></div></div>
+  <p class="trust-line"><b>WalkThroughStudios</b> · Declan Jones, sole trader · ABN 40 198 415 088 · Northern Rivers NSW<br>If we can't make what you ordered, your deposit is refunded in full. <a href="#terms">Terms</a> · <a href="mailto:walkthroughstudios@outlook.com">walkthroughstudios@outlook.com</a> · <a href="tel:+61400167327">0400 167 327</a></p>
+</form>
+</div>
+</main>
+<main class="view" id="v-faq" data-view="faq" data-title="Questions" hidden>
+<div class="dhero" style="padding-bottom:40px"><div class="in"><a class="back" href="#packages">← Back</a><p class="eyebrow">Questions</p><h1>Questions hosts ask.</h1></div></div>
+<section><div class="in"><div class="faq"><details><summary>How fast is it?</summary><p>Videos are ready within 48 hours of your deposit and your details reaching us, or 24 hours with Rush. Photo editing takes about 4 hours, Day to dusk 3 hours for photos and 6 for the video, and the Social Media Pack 12 hours. Hours count between 8 am and 8 pm. For Signature packages the clock starts when you OK the route.</p></details><details><summary>How do I pay?</summary><p>Half when you order, by card or PayID / bank transfer. After paying you fill in your details page (which photos and what to fix). We send a watermarked preview, you pay the other half, and we send the clean files. Prices are in Australian dollars.</p></details><details><summary>Where can I use the video?</summary><p>Stayz takes a listing video under its own rules (15 seconds to 2 minutes, no photo slideshows, no added music or overlays), so ask us and we will tell you if yours fits. Airbnb and Booking.com listings take photos only: use our edited photos and dusk covers there, and send the video in guest messages. Everywhere else it is yours to use: Instagram, TikTok, Facebook, your own booking site and Your own page.</p></details><details><summary>Is it really my place?</summary><p>It's built from your photos and floor plan, so the layout, furniture and finishes follow them. AI can still get small details wrong, so we check every frame against your photos and fix what we find.</p></details><details><summary>What if a room has no photo?</summary><p>We never invent rooms. We skip it, or make a frame from your other photos and show it to you for approval first.</p></details><details><summary>I don't have a floor plan.</summary><p>That's fine for the Slideshow and Walkthrough. Signature Flight and Ultimate need one, but a photo of a plan is enough, and if you have none we map it from your photos.</p></details><details><summary>What is already included?</summary><p>Every package includes Photo optimizer, room callouts, your cover photo and walking order, wide and vertical versions, licensed music and one round of changes. You never pay extra for those.</p></details><details><summary>How do extras work with a package?</summary><p>Open any package and tap Choose extras. Plot to Home, the 3D tap-to-walk, the Social Media Pack and Day to dusk are 30% off with a package. Rush is $80. Your own page is $15 a month on its own or $10 with a package. Anything else is a Custom job: tell us what you want and we quote it first. Signature Ultimate includes Plot to Home, the 3D tap-to-walk, Day to dusk and 3 months of your own page.</p></details><details><summary>My photos were taken by a photographer. Is that OK?</summary><p>You need the right to use them to market your property, which hosts usually have for photos they paid for. We'll ask you to confirm when you order.</p></details><details><summary>Is it labelled as AI?</summary><p>Yes. Every AI-animated video says "AI-animated from real listing photos" at the start and end. Slideshows, which only move your real photos, say "Made from real listing photos". We send your source photos back too, so anyone can compare.</p></details></div></div></section>
+</main>
+<main class="view" id="v-terms" data-view="terms" data-title="Terms" hidden>
+<div class="dhero" style="padding-bottom:40px"><div class="in"><a class="back" href="#packages">← Back</a><p class="eyebrow">Terms</p><h1>How ordering works.</h1></div></div>
+<section><div class="in"><div class="faq terms">
+<h3>1. Ordering</h3><p>Send your order from this site, by email to <a href="mailto:walkthroughstudios@outlook.com">walkthroughstudios@outlook.com</a>, or by text to <a href="tel:+61400167327">0400 167 327</a>. We reply within a few hours to confirm what you want, the price and when it will be ready. For Signature Flight and Signature Ultimate we also send the route for your OK first.</p>
+<h3>2. Payment</h3><p>Prices are in Australian dollars. Send your order and we reply within a few hours with a payment link for half the price, by card or PayID / bank transfer. You pay the other half when you have seen a watermarked preview of the finished work, and clean files are sent once it lands. Custom jobs are quoted first and nothing is charged until you say go.</p>
+<h3>3. Delivery</h3><p>After paying the deposit you fill in your details page (which photos, what to fix, what to show on screen). Videos are ready within 48 hours of your deposit and your details reaching us, or 24 hours with Rush. Photo editing takes about 4 hours, Day to dusk 3 hours (photos) or 6 hours (video), the Social Media Pack 12 hours and Your own page 6 hours. Hours count between 8 am and 8 pm. For Signature Flight and Signature Ultimate we also send the route for your OK first, and the clock starts from that OK. Rush orders go to the top of the list. If we ever cannot meet a time, we tell you straight away.</p>
+<h3>4. Changes</h3><p>Every order includes one round of changes (Signature Ultimate includes two). Changes cover order, timing, captions, music and fixing anything that does not match your photos.</p>
+<h3>5. Refunds</h3><p>If we cannot make what you ordered, your deposit is refunded in full. If something does not match your photos and we cannot fix it, we refund that part. Nothing here limits your rights under the Australian Consumer Law.</p>
+<h3>6. Your photos</h3><p>You confirm you have the right to use the photos and plans you send to market your property. You keep all rights to them. We use them only to make your order, and delete them 90 days after delivery unless you ask us to keep them.</p>
+<h3>7. AI and honesty</h3><p>Our videos are made with AI from your real photos and plans, and are labelled as AI-animated. We never add rooms, views, pools or features that are not in your photos or plans. Staged and edited photos are labelled as such.</p>
+<h3>8. Your details</h3><p>We only use your name, email and phone to handle your order. Card payments are handled by our payment provider; we never see or store your card details. We never sell or share your details.</p>
+<h3>9. Who we are</h3><p>WalkThroughStudios is run by Declan Jones, sole trader, ABN 40 198 415 088, Northern Rivers NSW. Not registered for GST, so our prices include no GST.</p>
+</div></div></section>
+</main>
+<footer><div class="in">
+  <div class="cols">
+    <div><a class="logo" href="#top">WalkThrough<span>Studios</span></a><p>Property videos for holiday homes, made from the listing photos you already have. Northern Rivers, NSW.</p></div>
+    <div><h4>Packages</h4><ul><li><a href="#slideshow">Stay Slideshow</a></li><li><a href="#walkthrough">Stay Walkthrough</a></li><li><a href="#flight">Signature Flight</a></li><li><a href="#ultimate">Signature Ultimate</a></li><li><a href="#social-pack">Social Media Pack</a></li><li><a href="#photo-optimizer">Photo editing</a></li><li><a href="#twilight">Day to dusk</a></li><li><a href="#plot-3d">Plot to Home</a></li><li><a href="#walk-3d">3D tap-to-walk</a></li><li><a href="#rush">Rush delivery</a></li><li><a href="#listing-page">Your own page</a></li><li><a href="#custom">Custom job</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:walkthroughstudios@outlook.com">walkthroughstudios@outlook.com</a></li><li><a href="tel:+61400167327">0400 167 327</a></li><li><a href="#order">Order or ask</a></li><li><a href="#faq">Questions</a></li><li><a href="#terms">Terms</a></li></ul></div>
+  </div>
+  <div class="row"><span>© 2026 WalkThroughStudios · ABN 40 198 415 088 · Prices in AUD</span><span>Every AI-animated video is labelled as AI-animated from real listing photos.</span></div>
+</div></footer>
+<script>
+const D = {"off": 0.3, "pk": {"slideshow": {"name": "Stay Slideshow", "price": 129, "was": 149}, "walkthrough": {"name": "Stay Walkthrough", "price": 249, "was": 329}, "flight": {"name": "Signature Flight", "price": 449, "was": 549}, "ultimate": {"name": "Signature Ultimate", "price": 689, "was": 789}, "social-pack": {"name": "Social Media Pack", "price": 114, "was": null}, "photo-optimizer": {"name": "Photo editing", "price": 30, "was": null}, "twilight": {"name": "Day to dusk", "price": 49, "was": null}}, "ad": {"plot-3d": {"name": "Plot to Home", "price": 279, "pp": 195, "monthly": false, "qty": false, "quote": false}, "walk-3d": {"name": "3D tap-to-walk", "price": 249, "pp": 174, "monthly": false, "qty": false, "quote": false}, "add-social": {"name": "Social Media Pack", "price": 114, "pp": 79, "monthly": false, "qty": false, "quote": false}, "add-dusk": {"name": "Day to dusk", "price": 49, "pp": 34, "monthly": false, "qty": false, "quote": false}, "rush": {"name": "Rush delivery", "price": 80, "pp": 80, "monthly": false, "qty": false, "quote": false}, "listing-page": {"name": "Your own page", "price": 15, "pp": 10, "monthly": true, "qty": false, "quote": false}, "custom": {"name": "Custom job", "price": 0, "pp": 0, "monthly": false, "qty": false, "quote": true}}, "inc": {"slideshow": [], "walkthrough": [], "flight": ["listing-page"], "ultimate": ["plot-3d", "walk-3d", "add-dusk", "listing-page"], "social-pack": [], "photo-optimizer": [], "twilight": []}, "incq": {"slideshow": {}, "walkthrough": {}, "flight": {"listing-page": 1}, "ultimate": {"listing-page": 3}, "social-pack": {}, "photo-optimizer": {}, "twilight": {}}, "ex": {"slideshow": ["plot-3d", "walk-3d", "add-social", "add-dusk", "rush", "listing-page", "custom"], "walkthrough": ["plot-3d", "walk-3d", "add-social", "add-dusk", "rush", "listing-page", "custom"], "flight": ["plot-3d", "walk-3d", "add-social", "add-dusk", "rush", "custom"], "ultimate": ["add-social", "rush", "custom"], "social-pack": ["rush", "listing-page", "custom"], "photo-optimizer": ["rush", "listing-page", "custom"], "twilight": ["rush", "listing-page", "custom"]}, "cfg": {"key": "b1f2f857-1f3f-4022-b798-79d64580be73", "dep": {"slideshow": "", "walkthrough": "", "flight": "", "ultimate": "", "social-pack": "", "photo-optimizer": "", "twilight": ""}, "bal": {"slideshow": "", "walkthrough": "", "flight": "", "ultimate": "", "social-pack": "", "photo-optimizer": "", "twilight": ""}, "payid": "", "email": "walkthroughstudios@outlook.com", "phone": "0400 167 327", "tel": "+61400167327", "variants": {"twilight": [["4 photos turned to dusk", 49], ["10-second day-to-dusk video", 79]]}}};
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const money = v => { const s = (Math.round(v * 100) / 100).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return '$' + s.replace(/\.00$/, ''); };
+
+/* ---------------- build state ---------------- */
+const S = { pkg: '', add: new Set(), qty: 1, clips: [] };
+const included = slug => !!S.pkg && D.inc[S.pkg].includes(slug);
+const rate = () => (S.pkg ? 1 - D.off : 1);
+/* each extra has its own price with a package */
+const pp = k => D.ad[k].pp;
+const disc = k => (S.pkg ? pp(k) : D.ad[k].price);
+const incN = (pk, k) => (pk && D.incq[pk] && D.incq[pk][k]) || 0;
+const months = (pk, k) => incN(pk, k) || 3, mtxt = (pk, k) => { const m = months(pk, k); return `${m} month${m > 1 ? 's' : ''} free`; };
+
+function lines() {
+  const L = []; let total = 0, list = 0, mo = '';
+  if (S.pkg) {
+    L.push([D.pk[S.pkg].name, money(D.pk[S.pkg].price)]); total += D.pk[S.pkg].price;
+    D.inc[S.pkg].forEach(k => { const a = D.ad[k]; L.push([a.qty ? `${a.name} × ${incN(S.pkg, k)}` : a.name, a.monthly ? mtxt(S.pkg, k) : 'Included', 'dim']); });
+    if (D.inc[S.pkg].includes('listing-page')) mo = `Listing page: ${mtxt(S.pkg, 'listing-page')}, then ${money(pp('listing-page'))}/mo`;
+  }
+  let mon = 0;
+  for (const k of Object.keys(D.ad)) {
+    if (!S.add.has(k)) continue;
+    const a = D.ad[k];
+    let q = a.qty ? S.qty : 1, name = a.qty ? `${a.name} × ${q}` : a.name;
+    if (included(k)) {
+      const n0 = incN(S.pkg, k);
+      if (!a.qty || S.qty <= n0) continue;
+      q = S.qty - n0; name = `${q} extra social clip${q > 1 ? 's' : ''}`;
+    }
+    if (a.quote) { L.push([a.name, 'Quote']); continue; }
+    const base = a.price * q, v = disc(k) * q;
+    if (a.monthly) { mon += v; L.push([a.name, money(v) + '/mo']); continue; }
+    L.push([name, money(v)]); total += v; list += base;
+  }
+  if (mon) mo = `Plus ${money(mon)}/mo for your listing page`;
+  return { L, total, save: list - (total - (S.pkg ? D.pk[S.pkg].price : 0)), mo };
+}
+
+let lastPkg = null;
+function render() {
+  // segmented package buttons
+  $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pkg === S.pkg)));
+  // included add-ons move into their own ticked group
+  const incBox = $('#b-inc'), moreBox = $('#b-more');
+  if (incBox) {
+    const order = Object.keys(D.ad), changed = lastPkg !== null && lastPkg !== S.pkg;
+    order.forEach(k => { const row = $(`.bitem[data-b="${k}"]`); const want = included(k) ? incBox : moreBox; if (row.parentNode !== want) { want.appendChild(row); if (changed && want === incBox) { row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash'); } } });
+    for (const box of [incBox, moreBox]) order.forEach(k => { const r = $(`.bitem[data-b="${k}"]`, box); if (r) box.appendChild(r); });
+    const nInc = incBox.children.length, nMore = moreBox.children.length;
+    $('#b-inc-h').hidden = !nInc; $('#b-inc-h').textContent = S.pkg ? `Included with ${D.pk[S.pkg].name}` : '';
+    $('#b-more-h').hidden = !nMore; $('#b-more-h').textContent = S.pkg ? 'Add more, at package prices' : 'Add-ons';
+    lastPkg = S.pkg;
+  }
+  // builder rows
+  $$('.bitem:not(.xrow)').forEach(row => {
+    const k = row.dataset.b, a = D.ad[k], inc = included(k), on = S.add.has(k) || inc, cb = $('input', row);
+    cb.checked = on; cb.disabled = inc && !(k === 'social' && incN(S.pkg, k));
+    row.classList.toggle('inc', inc);
+    const q = $('.qty', row); if (q) { q.hidden = !on; $('output', q).textContent = S.qty; }
+    const p = $('.pp', row), unit = a.monthly ? '/mo' : (a.qty ? ' each' : '');
+    if (inc && a.monthly) p.innerHTML = mtxt(S.pkg, k);
+    else if (inc && !(k === 'social' && incN(S.pkg, k))) p.innerHTML = 'Included';
+    else if (k === 'social' && incN(S.pkg, k)) p.innerHTML = incN(S.pkg, k) + ' included · extra ' + money(disc(k));
+    else if (S.pkg) p.innerHTML = (pp(k) < a.price ? `<s>${money(a.price)}</s>` : '') + `${money(disc(k))}${unit}`;
+    else p.textContent = money(a.price) + unit;
+    if (a.quote) p.textContent = 'We quote';
+  });
+  // add buttons on cards and detail pages
+  $$('[data-add]').forEach(b => {
+    const k = b.dataset.add, on = S.add.has(k) || included(k);
+    b.setAttribute('aria-pressed', String(on));
+    const l = $('.lbl', b); if (l) l.textContent = included(k) ? 'Included' : on ? (b.closest('.pbox') ? 'In my order' : 'Added') : (b.closest('.pbox') ? 'Add to my order' : 'Add');
+    b.closest('.acard')?.classList.toggle('on', on);
+  });
+  // summary
+  const { L, total, save, mo } = lines();
+  const nAdd = [...S.add].filter(k => !included(k) || (D.ad[k].qty && S.qty > incN(S.pkg, k))).length;
+  const title = S.pkg ? D.pk[S.pkg].name + (nAdd ? ` + ${nAdd} extra${nAdd > 1 ? 's' : ''}` : '') : (S.add.size ? 'Add-ons only' : 'Nothing yet');
+  const html = L.map(([a, b, c]) => `<li${c ? ' class="dim"' : ''}><span>${a}</span><span>${b}</span></li>`).join('');
+  for (const root of [$('#build .sum'), $('#order-sum')]) {
+    if (!root) continue;
+    if (root.id === 'order-sum') {
+      root.innerHTML = `<p class="eyebrow">Your order</p><h3>${title}</h3>${html ? `<ul>${html}</ul>` : '<p class="empty">Nothing chosen yet. <a href="#packages">Pick a package</a>, or just tell us what you need.</p>'}<div class="tot"><span>Total</span><b>${money(total)}</b></div>${save > 0.004 ? `<p class="save">You save ${money(save)} on extras</p>` : ''}${mo ? `<p class="mo">${mo}</p>` : ''}<a class="btn ghost" href="#packages">Change package</a>`;
+      continue;
+    }
+    $('#sum-title').textContent = title;
+    $('#sum-lines').innerHTML = html;
+    $('#sum-empty').hidden = !!html;
+    $('#sum-total').textContent = money(total);
+    const sv = $('#sum-save'); sv.hidden = !(save > 0.004); sv.textContent = `You save ${money(save)} on extras`;
+    const m = $('#sum-mo'); m.hidden = !mo; m.textContent = mo;
+  }
+  renderExtras();
+  try { localStorage.setItem('ws-build', JSON.stringify({ pkg: S.pkg, add: [...S.add], qty: S.qty, clips: S.clips })); } catch (e) {}
+}
+try { const o = JSON.parse(localStorage.getItem('ws-build') || 'null'); if (o) { S.pkg = o.pkg || ''; S.add = new Set(o.add || []); S.qty = o.qty || 1; S.clips = o.clips || []; } } catch (e) {}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a'); if (!t) return;
+  if (t.matches('.seg button')) { S.pkg = t.dataset.pkg; render(); }
+  else if (t.dataset.add) { const k = t.dataset.add; if (included(k)) { location.hash = S.pkg + '-extras'; return; } S.add.has(k) ? S.add.delete(k) : S.add.add(k); render(); }
+  else if (t.dataset.pick) { S.pkg = t.dataset.pick; render(); location.hash = S.pkg + '-extras'; }
+  else if (t.dataset.order) { const k = t.dataset.order; if (D.pk[k]) { S.pkg = k; } else { S.pkg = ''; S.add = new Set([k]); } render(); }
+  else if (t.dataset.q) {
+    e.preventDefault();
+    const row = t.closest('.xrow');
+    if (row) { if (S.pkg !== row.dataset.pk) { S.pkg = row.dataset.pk; S.add = new Set(); S.qty = 1; } S.add.add('social'); }
+    const min = incN(S.pkg, 'social') || 1;
+    S.qty = Math.max(min, Math.min(20, Math.max(S.qty, min) + Number(t.dataset.q))); render();
+  }
+});
+$$('.bitem:not(.xrow) input').forEach(cb => cb.addEventListener('change', () => { const k = cb.dataset.bx; cb.checked ? S.add.add(k) : S.add.delete(k); render(); }));
+/* extras inside each package page */
+$$('.xrow input').forEach(cb => cb.addEventListener('change', () => {
+  const row = cb.closest('.xrow'), pk = row.dataset.pk, k = row.dataset.b;
+  if (S.pkg !== pk) { S.pkg = pk; S.add = new Set(); S.qty = 1; }
+  cb.checked ? S.add.add(k) : S.add.delete(k);
+  if (k === 'social' && incN(pk, k)) S.qty = Math.max(S.qty, incN(pk, k));
+  render();
+}));
+function renderExtras() {
+  $$('.xrow').forEach(row => {
+    const pk = row.dataset.pk, k = row.dataset.b, a = D.ad[k], inc = D.inc[pk].includes(k), mine = S.pkg === pk;
+    const cb = $('input', row), on = inc || (mine && S.add.has(k));
+    cb.checked = on; cb.disabled = inc && !a.qty;
+    const q = $('.qty', row);
+    if (q) { q.hidden = !on; $('output', q).textContent = mine ? Math.max(S.qty, incN(pk, k) || 1) : (incN(pk, k) || 1); }
+    const p = $('.pp', row), unit = a.monthly ? '/mo' : (a.qty ? ' each' : ''), offp = money(pp(k));
+    if (inc && a.monthly) p.innerHTML = mtxt(pk, k);
+    else if (inc && a.qty) p.innerHTML = `${incN(pk, k)} included<small>extra ${offp} each</small>`;
+    else if (inc) p.innerHTML = 'Included';
+    else p.innerHTML = (pp(k) < a.price ? `<s>${money(a.price)}</s>` : '') + `${offp}${unit}`;
+    if (a.quote) p.innerHTML = 'We quote';
+  });
+  const { total, save, mo } = lines();
+  $$('[data-pt]').forEach(el => {
+    const pk = el.dataset.pt, show = S.pkg === pk && total > D.pk[pk].price + 0.004;
+    el.innerHTML = show ? `Your total with extras: <b>${money(total)}</b>` + (save > 0.004 ? `<span>You save ${money(save)}</span>` : '') + (mo ? `<span>${mo}</span>` : '') : '';
+  });
+}
+
+/* social clip picker */
+(() => {
+  const box = $('#picker'); if (!box) return;
+  const cbs = $$('input', box);
+  cbs.forEach(c => { c.checked = S.clips.includes(c.value); });
+  const upd = () => { const n = cbs.filter(c => c.checked).length; $('#pk-n').textContent = n; $('#pk-t').textContent = money(n * D.ad.social.price); $('#pk-w').textContent = money(n * pp('social')); };
+  cbs.forEach(c => c.addEventListener('change', upd)); upd();
+  $('#pk-go').addEventListener('click', () => { S.clips = cbs.filter(c => c.checked).map(c => c.value); if (S.clips.length) { S.add.add('social'); S.qty = S.clips.length; } render(); location.hash = S.pkg ? S.pkg + '-extras' : 'order'; });
+})();
+
+/* ---------------- router ---------------- */
+const views = $$('.view'), byName = Object.fromEntries(views.map(v => [v.dataset.view, v]));
+const hdr = $('#hdr');
+let current = null;
+/* back that goes back: remember the trail of screens and where you were on each (v58) */
+const trail = [], scrollAt = {};
+let lastKey = null;
+const navKey = () => decodeURIComponent(location.hash.slice(1)) || 'home';
+document.addEventListener('click', e => {
+  const b = e.target.closest('a.back'); if (!b) return;
+  if (trail.length > 1) { e.preventDefault(); history.back(); }
+});
+function show() {
+  const key = navKey();
+  if (lastKey !== null && lastKey !== key) scrollAt[lastKey] = scrollY;
+  const goingBack = trail.length > 1 && trail[trail.length - 2] === key;
+  if (goingBack) trail.pop(); else if (trail[trail.length - 1] !== key) trail.push(key);
+  lastKey = key;
+  const h = decodeURIComponent(location.hash.slice(1)).split('?')[0];
+  let view = byName[h], el = null;
+  if (!view) { el = h && document.getElementById(h); view = (el && el.closest('.view')) || byName.home; }
+  const swap = () => {
+    views.forEach(v => { const on = v === view; if (v.hidden === on) v.hidden = !on; if (!on) $$('video', v).forEach(x => x.pause()); });
+    document.title = view.dataset.view === 'home' ? 'WalkThroughStudios · Fly-through videos for holiday homes' : view.dataset.title + ' · WalkThroughStudios';
+    if (goingBack && scrollAt[key] != null) scrollTo({ top: scrollAt[key], behavior: 'instant' });
+    else if (el && el !== view && el.id !== 'top') el.scrollIntoView({ behavior: 'instant', block: 'start' });
+    else scrollTo({ top: 0, behavior: 'instant' });
+    $$('video[data-auto]', view).forEach(x => io.observe(x));
+    $$('.rise', view).forEach(x => riseIO.observe(x));
+    solid(); mount3d(view);
+  };
+  if (current && current !== view && document.startViewTransition && !reduce) document.startViewTransition(swap); else swap();
+  current = view;
+}
+let PB = null;
+function mount3d(view) {
+  if (PB && !view.contains(PB.el)) { clearInterval(PB.t); PB = null; }
+  const el = view && view.querySelector('.pb-stage');
+  if (!el || PB) return;
+  const S = [...el.querySelectorAll('.pb-s')], D = [...el.querySelectorAll('.pb-dots button')];
+  S.forEach(x => { const im = x.querySelector('img'); im.loading = 'eager'; });
+  let i = 0, paused = reduce;
+  const go = n => { i = (n + S.length) % S.length; S.forEach((x, k) => x.classList.toggle('on', k === i)); D.forEach((x, k) => x.classList.toggle('on', k === i)); };
+  D.forEach((d, k) => d.addEventListener('click', e => { e.stopPropagation(); paused = true; el.classList.add('paused'); go(k); }));
+  el.addEventListener('click', () => { paused = !paused; el.classList.toggle('paused', paused); if (!paused) go(i + 1); });
+  PB = { el, t: setInterval(() => { if (!paused && !document.hidden) go(i + 1); }, 1900) };
+  if (reduce) el.classList.add('paused');
+}
+function solid() { const home = !current || current === byName.home; hdr.classList.toggle('solid', !home || $('#top').getBoundingClientRect().bottom < 70); }
+
+/* autoplay muted loops only while on screen */
+const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (!v.src && v.dataset.src) v.src = v.dataset.src; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }), { threshold: .35 });
+const riseIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); riseIO.unobserve(e.target); } }), { threshold: .12 });
+
+/* hero: the house's own listing photos, slowly crossfading. Plain images, so it always shows. */
+(() => {
+  const imgs = $$('.hero .stills img'); if (imgs.length < 2 || reduce) return;
+  let i = 0;
+  setInterval(() => { imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); }, 6000);
+})();
+
+/* package cards: preview video on hover (desktop) or when in view (touch) */
+(() => {
+  const hover = matchMedia('(hover: hover)').matches;
+  $$('[data-preview]').forEach(c => {
+    const v = $('video', c); if (!v) return;
+    const on = () => { if (!v.src) v.src = v.dataset.src; v.play().then(() => c.classList.add('playing')).catch(() => {}); };
+    const off = () => { v.pause(); c.classList.remove('playing'); };
+    if (hover) { c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off); }
+    else if (!reduce) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? on() : off()), { threshold: .6 }).observe(c);
+  });
+})();
+
+/* before/after sliders: drag, tap or arrow keys; one gentle sweep the first time each is seen */
+$$('[data-ba]').forEach(ba => {
+  const r = $('input', ba), set = v => ba.style.setProperty('--x', v + '%');
+  r.addEventListener('input', () => { ba.dataset.touched = 1; set(r.value); });
+  r.addEventListener('click', e => e.stopPropagation());
+  const o = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; o.disconnect(); if (reduce) return;
+    let t0 = null; const step = t => { if (ba.dataset.touched) return; t0 ??= t; const p = Math.min((t - t0) / 2000, 1); const v = 50 + 30 * Math.sin(p * Math.PI * 2) * (1 - p); set(v.toFixed(1)); r.value = v; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); }, { threshold: .6 });
+  o.observe(ba);
+});
+
+/* order form: no server, so it writes the order out and hands it to email */
+(() => { const form = $('#order-form'); if (!form) return;
+  const box = $('#o-msg'), ta = $('#o-text'), mail = $('#o-mail');
+  form.addEventListener('submit', e => { e.preventDefault(); if (!form.checkValidity()) { form.reportValidity(); return; }
+    const v = id => ($('#' + id).value || '').trim();
+    const { L, total, mo } = lines();
+    const order = L.length ? L.map(([a, b]) => `- ${a}: ${b}`).join('\n') + `\nTotal: ${money(total)}` + (mo ? `\n${mo}` : '') : 'No package chosen yet';
+    const text = `New order / question\n\nName: ${v('o-name')}\nEmail: ${v('o-email')}\nListing: ${v('o-link')}\nNeeded by: ${v('o-when') || '-'}\nProperties: ${v('o-count') || '1'}\nRoute or notes: ${v('o-route') || '-'}\n\nOrder:\n${order}`;
+    ta.value = text;
+    mail.href = 'mailto:walkthroughstudios@outlook.com?subject=' + encodeURIComponent('Order: ' + (v('o-name') || 'new customer')) + '&body=' + encodeURIComponent(text);
+    box.hidden = false; box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+  $('#o-copy').addEventListener('click', async e => { const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(ta.value); b.textContent = 'Copied'; } catch (_) { ta.focus(); ta.select(); b.textContent = 'Selected, now copy'; }
+    setTimeout(() => (b.textContent = 'Copy order'), 2500); });
+})();
+
+/* phone menu */
+(() => { const btn = $('header.top .menu'); if (!btn) return;
+  const set = o => { hdr.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); };
+  btn.addEventListener('click', () => set(!hdr.classList.contains('open')));
+  $$('#nav a').forEach(a => a.addEventListener('click', () => set(false)));
+  addEventListener('hashchange', () => set(false)); })();
+
+addEventListener('hashchange', show);
+addEventListener('scroll', () => requestAnimationFrame(solid), { passive: true });
+render(); show();
+
+/* v52 (30 Nov): order flow. 3 steps -> 50% deposit (Stripe link or PayID) -> thanks -> details page.
+   Uses app.js globals: D, S, $, $$, money, lines, render. Config arrives as D.cfg. */
+(() => {
+const C = D.cfg, TAG = { slideshow: 'Your photos, gently moving', walkthrough: 'Drone-style move, room by room', flight: 'One continuous flight, no cuts', ultimate: 'The flight plus every extra', 'social-pack': '21 posts, stories and teasers', 'photo-optimizer': 'Up to 30 photos fixed', twilight: 'Day to dusk, photos or video', custom: 'Tell us what you want; we quote first' };
+const store = (k, v) => { try { v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const load = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const WEEK = 7 * 864e5, esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const query = () => Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || ''));
+
+/* stale choices (older than a week) are dropped */
+const ts = load('ws-build-ts');
+if (ts && Date.now() - ts > WEEK) { S.pkg = ''; S.add = new Set(); store('ws-order'); render(); }
+const touch = () => store('ws-build-ts', Date.now());
+document.addEventListener('change', touch);
+document.addEventListener('click', e => { if (e.target.closest('[data-order]')) { O.step = 1; saveO(); } }, true); document.addEventListener('click', e => { if (e.target.closest('[data-order],[data-pick],.xrow,[data-add]')) touch(); });
+
+/* order state beyond app.js: step, properties, dusk option, typed fields */
+const O = Object.assign({ step: 1, count: 1, variant: 0, f: {} }, load('ws-order') || {});
+const saveO = () => store('ws-order', O);
+const isCustom = () => !S.pkg && S.add.has('custom');
+const addOnly = () => !S.pkg && !isCustom() && S.add.size > 0;
+const chosen = () => !!S.pkg || S.add.size > 0;
+const pkgName = () => S.pkg ? D.pk[S.pkg].name : isCustom() ? 'Custom job' : 'Extras on their own';
+
+function order() {
+  const { L, total: t0, mo } = lines();
+  const out = L.map(x => x.slice()); let total = t0;
+  if (S.pkg && C.variants[S.pkg]) { const [nm, pr] = C.variants[S.pkg][O.variant] || C.variants[S.pkg][0]; total += pr - D.pk[S.pkg].price; out[0] = [`${D.pk[S.pkg].name}: ${nm}`, money(pr)]; }
+  const n = Math.max(1, Math.min(20, +O.count || 1));
+  if (n > 1) { out.push([`${n} properties at ${money(total)} each`, money(total * n)]); total *= n; }
+  const dep = Math.round(total * 50) / 100;
+  return { L: out, total, dep, bal: Math.round((total - dep) * 100) / 100, mo, n };
+}
+
+/* ---------- step 1: packages, dusk option, extras ---------- */
+const form = $('#of'); if (!form) return;
+const opk = $('.opk', form), oex = $('.oex', form), ovar = $('.ovar', form);
+const choices = [...Object.keys(D.pk), 'custom'];
+opk.innerHTML = choices.map(k => `<button type="button" role="radio" class="ocard" data-k="${k}"><b>${k === 'custom' ? 'Custom job' : esc(D.pk[k].name)}</b><span>${esc(TAG[k] || '')}</span><i>${k === 'custom' ? 'Quote' : (D.pk[k].was ? `<s>${money(D.pk[k].was)}</s> ` : '') + money(D.pk[k].price)}</i></button>`).join('');
+opk.addEventListener('click', e => { const b = e.target.closest('.ocard'); if (!b) return; pick(b.dataset.k); });
+opk.addEventListener('keydown', e => { if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return; e.preventDefault(); const bs = $$('.ocard', opk), i = bs.indexOf(document.activeElement), j = (i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length; bs[j].focus(); pick(bs[j].dataset.k); });
+function pick(k) {
+  if (k === 'custom') { S.pkg = ''; S.add = new Set(['custom']); }
+  else if (S.pkg !== k) { const keep = [...S.add].filter(a => (D.ex[k] || []).includes(a)); S.pkg = k; S.add = new Set(keep); O.variant = 0; }
+  $('.err[data-for="pkg"]', form).hidden = true; render(); paint(); touch();
+}
+function paintStep1() {
+  const cur = isCustom() ? 'custom' : S.pkg;
+  $$('.ocard', opk).forEach(b => { const on = b.dataset.k === cur; b.setAttribute('aria-checked', on); b.tabIndex = on || (!cur && b === opk.firstElementChild) ? 0 : -1; });
+  const vs = S.pkg && C.variants[S.pkg];
+  ovar.hidden = !vs;
+  if (vs) $('.ovar-in', ovar).innerHTML = vs.map(([nm, pr], i) => `<label class="oitem"><input type="radio" name="variant" value="${i}"${i === (+O.variant || 0) ? ' checked' : ''}><span class="nm">${esc(nm)}</span><span class="pp">${money(pr)}</span></label>`).join('');
+  const ex = (S.pkg ? (D.ex[S.pkg] || []) : addOnly() ? Object.keys(D.ad) : []).filter(k => k !== 'custom');
+  oex.hidden = !ex.length;
+  $('.ohint', form).hidden = chosen();
+  $('.oex-in', oex).innerHTML = ex.map(k => { const a = D.ad[k], on = S.add.has(k); return `<label class="oitem"><input type="checkbox" value="${k}"${on ? ' checked' : ''}><span class="nm">${esc(a.name)} <a class="xd" href="#${k === 'add-social' ? 'social-pack' : k === 'add-dusk' ? 'twilight' : k}">Details</a></span><span class="pp">${S.pkg && a.pp < a.price ? `<s>${money(a.price)}</s>` : ''}${money(S.pkg ? a.pp : a.price)}${a.monthly ? '/mo' : ''}</span></label>`; }).join('');
+  $('#o-count').value = O.count || 1;
+}
+ovar.addEventListener('change', e => { O.variant = +e.target.value; saveO(); paint(); });
+oex.addEventListener('change', e => { const k = e.target.value; e.target.checked ? S.add.add(k) : S.add.delete(k); render(); paint(); });
+$('#o-count').addEventListener('input', e => { O.count = Math.max(1, Math.min(20, parseInt(e.target.value) || 1)); saveO(); paintBar(); });
+
+/* ---------- step 2: fields remembered across refresh ---------- */
+const F = ['name', 'email', 'phone', 'when', 'link', 'notes'];
+F.forEach(k => { const el = $('#o-' + k); if (O.f[k]) el.value = O.f[k]; el.addEventListener('input', () => { O.f[k] = el.value; saveO(); clearErr(el); }); });
+const clearErr = el => { el.removeAttribute('aria-invalid'); const s = el.parentElement.querySelector('.err'); if (s) s.hidden = true; };
+const bad = (el, ok) => { const s = el.parentElement.querySelector('.err'); if (s) s.hidden = ok; ok ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true'); return ok; };
+function checkStep2() {
+  const v = k => $('#o-' + k).value.trim(), r = [
+    bad($('#o-name'), v('name').length > 1),
+    bad($('#o-email'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))),
+    bad($('#o-phone'), v('phone').replace(/\D/g, '').length >= 8),
+    bad($('#o-link'), /^https?:\/\/\S+\.\S+/.test(v('link'))),
+  ];
+  if (r.includes(false)) { form.querySelector('[aria-invalid="true"]').focus(); return false; }
+  return true;
+}
+
+/* ---------- step 3: review and pay ---------- */
+function paintStep3() {
+  const o = order(), cust = isCustom();
+  $('.orev', form).innerHTML = `<ul class="olines">${o.L.map(([a, b, c]) => `<li${c ? ' class="dim"' : ''}><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>`
+    + (cust ? '<p class="osplit">We reply within a few hours with a fixed price. Nothing is charged until you say go.</p>'
+            : `<div class="tot"><span>Total</span><b>${money(o.total)}</b></div><div class="osplit"><p><span>Deposit today (50%)</span><b>${money(o.dep)}</b></p><p><span>After your preview</span><b>${money(o.bal)}</b></p></div>`)
+    + (o.mo ? `<p class="mo">${esc(o.mo)}</p>` : '')
+    + `<p class="small">For <b>${esc($('#o-name').value)}</b> · ${esc($('#o-email').value)} · <a href="#" data-goto="2">change</a></p>`;
+  const card = !cust && S.pkg && C.dep[S.pkg];
+  $('.opay', form).innerHTML = cust ? '<button class="btn" type="button" data-pay="quote">Send my quote request</button>'
+    : (card ? `<button class="btn" type="button" data-pay="card">Pay ${money(o.dep)} deposit by card</button>` : '')
+      + (C.key ? `<button class="btn${card ? ' ghost' : ''}" type="button" data-pay="payid">Pay ${money(o.dep)} by PayID or bank transfer</button>` : `<button class="btn" type="button" data-pay="payid">Send my order</button><p class="small">We reply within a few hours with a payment link for the ${money(o.dep)} deposit (card or PayID).</p>`)
+      + (card && S.add.size ? '<p class="small">On the card page, tick the same extras. Anything that differs is settled with the second half.</p>' : '');
+}
+form.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) { e.preventDefault(); go(+g.dataset.goto); } });
+form.addEventListener('click', e => { const b = e.target.closest('[data-pay]'); if (b) pay(b.dataset.pay, b); });
+
+const newId = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `WTS-${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`; };
+function asText(rec) {
+  const f = rec.f;
+  return `${rec.kind === 'quote' ? 'Quote request' : 'New order'} ${rec.id}\n\nName: ${f.name}\nEmail: ${f.email}\nMobile: ${f.phone}\nListing: ${f.link}\nNeeded by: ${f.when || '-'}\nNotes: ${f.notes || '-'}\n\n`
+    + rec.L.map(([a, b]) => `- ${a}: ${b}`).join('\n') + (rec.kind === 'quote' ? '' : `\nTotal: ${money(rec.total)}\nDeposit (50%): ${money(rec.dep)} by ${rec.method === 'card' ? 'card' : 'PayID / bank transfer'}\nBalance after preview: ${money(rec.bal)}`) + (rec.mo ? `\n${rec.mo}` : '');
+}
+async function send(subject, fields, f0) {
+  if ($('.hp', f0)?.checked) return; // spam bot ticked the hidden box: pretend it worked
+  if (!C.key) throw new Error('no form key');
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
+  const fd = new FormData(); Object.entries({ access_key: C.key, subject, from_name: 'WalkThroughStudios website', ...fields }).forEach(([k, v]) => fd.append(k, v));
+  const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ctl.signal, headers: { Accept: 'application/json' }, body: fd }); // FormData: no CORS preflight
+  clearTimeout(t); const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.success) throw new Error(j.message || 'send failed');
+}
+function fail(box, subject, text) {
+  box.hidden = false; $('.otext', box).value = text;
+  $('.omail', box).href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  box.scrollIntoView({ block: 'center' });
+}
+document.addEventListener('click', async e => { const b = e.target.closest('.ocopy, .tk-copy'); if (!b) return;
+  const ta = b.closest('.ofail')?.querySelector('.otext'), txt = ta ? ta.value : asText(load('ws-last') || { f: {}, L: [] });
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; } catch (_) { if (ta) { ta.focus(); ta.select(); } b.textContent = 'Select and copy'; }
+  setTimeout(() => (b.textContent = b.classList.contains('tk-copy') ? 'Copy order' : 'Copy order'), 2500); });
+
+let busy = false;
+async function pay(method, btn) {
+  if (busy) return;
+  const ok = $('#o-rights').checked; $('.err[data-for="rights"]', form).hidden = ok;
+  if (!ok) { $('#o-rights').focus(); return; }
+  const cust0 = isCustom(), o = order(), f = Object.fromEntries(F.map(k => [k, $('#o-' + k).value.trim()]));
+  const rec = { id: newId(), kind: method === 'quote' ? 'quote' : 'order', method, pkg: S.pkg || (cust0 ? 'custom' : 'extras'), L: o.L, total: o.total, dep: o.dep, bal: o.bal, mo: o.mo, f, at: Date.now() };
+  const subject = `${rec.kind === 'quote' ? 'Quote request' : 'Order'} ${rec.id}: ${pkgName()} · ${f.name}`;
+  if (!C.key) {  // the form service isn't connected yet: hand the order to email, said plainly
+    store('ws-last', rec); const box = $('.ofail', form); box.classList.add('handoff-ok');
+    $('h3', box).textContent = 'Last step: email us your order';
+    $('p', box).innerHTML = `Tap <b>Email it to us</b> and press send. We reply within a few hours with ${rec.kind === 'quote' ? 'a fixed price' : `a payment link for the ${money(rec.dep)} deposit (card or PayID)`}, plus your details page.`;
+    fail(box, subject, asText(rec)); return;
+  }
+  busy = true; const label = btn.textContent; btn.textContent = 'Sending...'; btn.disabled = true; $('.ofail', form).hidden = true;
+  try {
+    await send(subject, { order: rec.id, name: f.name, email: f.email, phone: f.phone, listing: f.link, needed_by: f.when || '-', notes: f.notes || '-', package: pkgName(), items: rec.L.map(([a, b]) => `${a}: ${b}`).join(' | '), total: money(rec.total), deposit: money(rec.dep), balance: money(rec.bal), pays_by: method, monthly: rec.mo || '-' }, form);
+    store('ws-last', rec); store('ws-order'); Object.assign(O, { step: 1, count: 1, variant: 0, f: {} });
+    S.pkg = ''; S.add = new Set(); render();
+    if (method === 'card') { location.href = `${C.dep[rec.pkg]}?client_reference_id=${encodeURIComponent(rec.id)}&prefilled_email=${encodeURIComponent(f.email)}`; return; }
+    location.hash = 'thanks';
+  } catch (err) {
+    store('ws-last', rec);
+    fail($('.ofail', form), subject, asText(rec) + (method === 'card' && C.dep[rec.pkg] ? `\n\nPay the deposit here: ${C.dep[rec.pkg]}` : ''));
+  } finally { busy = false; btn.textContent = label; btn.disabled = false; }
+}
+
+/* ---------- steps, sticky bar ---------- */
+const bar = $('.obar'), nextB = $('.onext', bar), backB = $('.oback', bar);
+function paintBar() {
+  const o = order(), cust = isCustom();
+  $('.obar-n', bar).textContent = !chosen() ? 'Nothing chosen yet' : cust || addOnly() ? pkgName() : D.pk[S.pkg].name + (S.add.size ? ` + ${S.add.size} extra${S.add.size > 1 ? 's' : ''}` : '');
+  $('.obar-tot', bar).textContent = cust ? 'Quote' : money(o.total);
+  $('.obar-dep', bar).textContent = cust || !chosen() ? '' : `${money(o.dep)} today, the rest after your preview`;
+  nextB.hidden = O.step === 3; backB.hidden = O.step === 1; nextB.textContent = O.step === 2 ? 'Review' : 'Next';
+}
+function paint() { paintStep1(); if (O.step === 3) paintStep3(); paintBar(); }
+function go(n, focus = true) {
+  if (n > 1 && !chosen()) { O.step = 1; $('.err[data-for="pkg"]', form).hidden = false; show(); return; }
+  if (n > 2 && O.step === 2 && !checkStep2()) return;
+  if (n > 2 && !checkStep2()) n = 2;
+  O.step = n; saveO(); show(focus);
+}
+function show(focus = true) {
+  $$('.ostep', form).forEach(s => { s.hidden = +s.dataset.step !== O.step; });
+  $$('.osteps li').forEach(li => { const s = +li.dataset.s; li.classList.toggle('on', s === O.step); li.classList.toggle('done', s < O.step); s === O.step ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
+  paint();
+  if (focus) { $(`#os${O.step}h`).focus({ preventScroll: true }); $('#v-order .ohero').scrollIntoView({ block: 'start' }); }
+}
+nextB.addEventListener('click', () => go(O.step + 1));
+backB.addEventListener('click', () => go(O.step - 1));
+
+/* ---------- thanks ---------- */
+function thanks() {
+  const r = load('ws-last'), v = $('#v-thanks'); if (!v) return;
+  if (!r) { $('.tk-lead', v).textContent = 'Your order number and next steps are in the email we send you. Questions? Get in touch below.'; $('.tk-sum', v).hidden = true; return; }
+  const cust = r.kind === 'quote', dlink = `#details?o=${encodeURIComponent(r.id)}&p=${encodeURIComponent(r.pkg)}`;
+  $('.tk-lead', v).textContent = `Order ${r.id}. ${cust ? 'We reply with a fixed price within a few hours.' : 'Here is what happens next.'}`;
+  $('.tk-id', v).textContent = r.id;
+  $('.tk-lines', v).innerHTML = r.L.map(([a, b, c]) => `<li${c ? ' class="dim"' : ''}><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+  $('.tk-tot', v).textContent = cust ? 'Quote' : money(r.total);
+  $('.tk-split', v).textContent = cust ? '' : `Deposit ${money(r.dep)} · after preview ${money(r.bal)}`;
+  const pay = $('.tk-pay', v);
+  if (cust) pay.textContent = 'None yet. We send a fixed price first; nothing is charged until you say go.';
+  else if (r.method === 'card') { pay.innerHTML = `Paid by card: Stripe emails your receipt. Didn't finish paying? `; if (C.dep[r.pkg]) { const a = document.createElement('a'); a.href = `${C.dep[r.pkg]}?client_reference_id=${encodeURIComponent(r.id)}&prefilled_email=${encodeURIComponent(r.f.email)}`; a.textContent = `Pay the ${money(r.dep)} deposit`; pay.append(a); } }
+  else pay.textContent = C.payid ? `Pay ${money(r.dep)} to ${C.payid}, with ${r.id} as the reference.` : `We email you PayID and bank details for ${money(r.dep)} within a few hours. Use ${r.id} as the reference.`;
+  $('.tk-dlink', v).href = dlink;
+  $('.tk-mail', v).href = `mailto:${encodeURIComponent(r.f.email)}?subject=${encodeURIComponent('My WalkThroughStudios order ' + r.id)}&body=${encodeURIComponent(asText(r) + '\n\nDetails page: ' + location.href.split('#')[0] + dlink)}`;
+}
+
+/* ---------- details page ---------- */
+const df = $('#df');
+function details() {
+  if (!df) return;
+  const q = query(), r = load('ws-last'), sel = $('#d-pkg');
+  if (!sel.options.length) sel.innerHTML = [...Object.keys(D.pk), 'custom'].map(k => `<option value="${k}">${k === 'custom' ? 'Custom job' : esc(D.pk[k].name)}</option>`).join('');
+  if (q.o) $('#d-order').value = q.o;
+  if (q.p && [...sel.options].some(o => o.value === q.p)) sel.value = q.p;
+  if (r && (!q.o || r.id === q.o)) { if (!$('#d-order').value) $('#d-order').value = r.id; if (!q.p) sel.value = r.pkg; $('#d-name').value ||= r.f.name; $('#d-email').value ||= r.f.email; }
+  sig(); $('.dok', df).hidden = true; $('.dsend', df).hidden = false;
+}
+const sig = () => { $('.d-sig', df).hidden = !['flight', 'ultimate'].includes($('#d-pkg').value); };
+if (df) {
+  $('#d-pkg').addEventListener('change', sig);
+  $('#d-src').addEventListener('change', e => { $('.d-share', df).hidden = e.target.selectedIndex === 0; });
+  $('.dadd', df).addEventListener('click', () => { const rows = $('.drooms', df), r = rows.lastElementChild.cloneNode(true); $$('input', r).forEach(i => (i.value = '')); rows.append(r); $('input', r).focus(); });
+  ['d-order', 'd-name', 'd-email'].forEach(id => $('#' + id).addEventListener('input', e => clearErr(e.target)));
+  df.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = id => $('#' + id).value.trim();
+    const ok = [bad($('#d-order'), v('d-order').length > 3), bad($('#d-name'), v('d-name').length > 1), bad($('#d-email'), /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('d-email')))];
+    if (ok.includes(false)) { df.querySelector('[aria-invalid="true"]').focus(); return; }
+    const rooms = $$('.drow', df).map(r => $$('input', r).map(i => i.value.trim())).filter(x => x.some(Boolean)).map(([n, p, c], i) => `${i + 1}. ${n || 'Room'}: photos ${p || 'you choose'}${c ? ' · fix: ' + c : ''}`);
+    const pk = $('#d-pkg'), pkName = pk.options[pk.selectedIndex].text;
+    const fields = { order: v('d-order'), package: pkName, name: v('d-name'), email: v('d-email'), photos_from: v('d-src'), share_link: v('d-share') || '-', cover_photo: v('d-cover') || 'you choose', leave_out: v('d-skip') || '-', rooms: rooms.join(' | ') || 'you choose', route: v('d-route') || '-', floor_plan: v('d-plan') || '-', property_name: v('d-pname') || '-', beds_sleeps: v('d-beds') || '-', distances: v('d-dist') || '-', music: v('d-music'), notes: v('d-notes') || '-' };
+    const subject = `Details ${fields.order}: ${pkName} · ${fields.name}`;
+    const text = `Details for ${fields.order}\n\n` + Object.entries(fields).map(([k, x]) => `${k.replace(/_/g, ' ')}: ${k === 'rooms' ? '\n  ' + x.split(' | ').join('\n  ') : x}`).join('\n');
+    const btn = $('.dsend', df); btn.textContent = 'Sending...'; btn.disabled = true; $('.dfail', df).hidden = true;
+    try { await send(subject, fields, df); btn.hidden = true; const ok = $('.dok', df); ok.hidden = false; $('h3', ok).focus(); }
+    catch (err) { fail($('.dfail', df), subject, text); }
+    finally { btn.textContent = 'Send my details'; btn.disabled = false; }
+  });
+}
+
+/* run on every view change */
+const onView = () => {
+  const h = location.hash.slice(1).split('?')[0];
+  if (h === 'order') { if (!chosen() && O.step > 1) O.step = 1; show(false); }
+  if (h === 'thanks') thanks();
+  if (h === 'details') details();
+};
+addEventListener('hashchange', onView); onView();
+})();
+
+</script>
