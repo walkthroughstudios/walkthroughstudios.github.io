@@ -6,4 +6,15 @@
 <p class="d">An aerial flight that circles the house, showing both sides, the gardens and the street setting, then glides in to the carport and front entry.</p>
 <h2>2. Inside (8 seconds)</h2><video src="inside.mp4" poster="inside.jpg" controls playsinline preload="metadata"></video>
 <p class="d">A smooth glide from the kitchen into the living area, ending on the lounge with the pool through the glass doors.</p>
-<footer>Walkthrough Studios &middot; <a href="https://walkthroughstudios.com.au">walkthroughstudios.com.au</a> &middot; 0400 167 327 &middot; ABN 40 198 415 088</footer></main></body></html>
+<footer>Walkthrough Studios &middot; <a href="https://walkthroughstudios.com.au">walkthroughstudios.com.au</a> &middot; 0400 167 327 &middot; ABN 40 198 415 088</footer></main><script>
+(function(){var P='fanniebay-ep',R=(new URLSearchParams(location.search).get('r')||'chris'),T0=Date.now(),sent={};
+function hit(e,x){var u='https://walkthroughstudios.com.au/t.php?p='+P+'&e='+e+'&r='+encodeURIComponent(R)+(x?'&s='+x:'')+'&z='+Math.random();
+ if(navigator.sendBeacon&&e.indexOf('left')==0){navigator.sendBeacon(u);}else{(new Image()).src=u;}}
+hit('opened');
+var v=document.querySelectorAll('video'),n=['outside','inside'];
+v.forEach(function(el,i){el.addEventListener('play',function(){if(!sent['p'+i]){sent['p'+i]=1;hit('played-'+n[i]);}});
+ el.addEventListener('ended',function(){if(!sent['e'+i]){sent['e'+i]=1;hit('watched-'+n[i]);}});});
+var gone=0;function leave(){if(gone)return;gone=1;hit('left-page',Math.round((Date.now()-T0)/1000));}
+addEventListener('pagehide',leave);document.addEventListener('visibilitychange',function(){if(document.visibilityState=='hidden')leave();});
+})();
+</script></body></html>
